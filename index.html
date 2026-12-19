@@ -6,7 +6,7 @@
     <title>ZeuTab — New Tab, kept right</title>
     <meta
       name="description"
-      content="ZeuTab keeps exactly one real Chrome New Tab ready at the far right of every normal browser window."
+      content="ZeuTab keeps an unpinned, ungrouped native Chrome New Tab ready at the far right of every regular window."
     />
     <link rel="icon" type="image/png" sizes="128x128" href="/assets/icon128.png" />
     <link rel="stylesheet" href="/styles.css" />
@@ -33,23 +33,25 @@
             <p class="eyebrow">A focused Chrome extension</p>
             <h1 id="hero-title">A real New Tab, kept at the right edge.</h1>
             <p class="hero-lede">
-              ZeuTab quietly keeps exactly one real Chrome New Tab at the far right of every
-              normal browser window — without a popup, setup flow, or custom New Tab replacement.
+              ZeuTab keeps one unpinned, ungrouped native Chrome New Tab at the far right of each
+              regular window. It closes duplicate eligible New Tabs and returns focus to the
+              anchor when the active tab closes. Pinned and grouped tabs are preserved.
             </p>
 
             <div class="hero-links" aria-label="Product links">
               <a class="primary-link" href="/privacy/">Read the privacy policy</a>
+              <a class="text-link" href="https://github.com/ZeuLeg/ZeuTab">Source code</a>
               <a class="text-link" href="mailto:zeutab@zeuleg.dev">Contact support</a>
             </div>
 
             <ul class="product-points" aria-label="ZeuTab highlights">
               <li>
-                <strong>Zero setup</strong>
-                <span>Install it and keep browsing.</span>
+                <strong>Regular windows</strong>
+                <span>Runs in regular windows, not Incognito.</span>
               </li>
               <li>
                 <strong>Local by design</strong>
-                <span>Tab information stays on your device.</span>
+                <span>Tab URLs are inspected locally to identify New Tabs; no extension data is sent off-device.</span>
               </li>
               <li>
                 <strong>One focused job</strong>
