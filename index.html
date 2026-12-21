@@ -1,94 +1,70 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ZeuTab — New Tab, kept right</title>
-    <meta
-      name="description"
-      content="ZeuTab keeps a native Chrome New Tab ready at the far right of each regular window."
-    />
-    <link rel="icon" type="image/png" sizes="128x128" href="/assets/icon128.png" />
-    <link rel="stylesheet" href="/styles.css" />
-  </head>
-  <body class="home-page">
-    <a class="skip-link" href="#main">Skip to content</a>
-    <div class="page-shell">
-      <header class="site-header">
-        <div class="wrap header-inner">
-          <a class="brand" href="/" aria-label="ZeuTab home">
-            <img src="/assets/icon128.png" width="40" height="40" alt="" />
-            <span>ZeuTab</span>
-          </a>
-          <nav class="site-nav" aria-label="Primary navigation">
-            <a href="/privacy/">Privacy</a>
-            <a href="mailto:zeutab@zeuleg.dev">Support</a>
-          </nav>
-        </div>
-      </header>
-
-      <main id="main" class="home-main">
-        <section class="wrap hero" aria-labelledby="hero-title">
-          <div class="hero-copy">
-            <p class="eyebrow">A focused Chrome extension</p>
-            <h1 id="hero-title">A real New Tab, kept at the right edge.</h1>
-            <p class="hero-lede">
-              ZeuTab keeps a native Chrome New Tab ready at the far right of each regular
-              window and returns focus to it when the active tab closes. The upcoming 1.2.0
-              release closes only duplicates known to be fresh, preserves tabs with possible
-              navigation history and tabs in Split View, and starts management only after
-              you enable it. Pinned and grouped tabs are preserved.
-            </p>
-
-            <div class="hero-links" aria-label="Product links">
-              <a class="primary-link" href="/privacy/">Read the privacy policy</a>
-              <a class="text-link" href="https://github.com/ZeuLeg/ZeuTab">Source code</a>
-              <a class="text-link" href="mailto:zeutab@zeuleg.dev">Contact support</a>
-            </div>
-
-            <ul class="product-points" aria-label="ZeuTab highlights">
-              <li>
-                <strong>Regular windows</strong>
-                <span>Runs in regular windows, not Incognito.</span>
-              </li>
-              <li>
-                <strong>Local by design</strong>
-                <span>Tab URLs are inspected locally to identify New Tabs; no extension data is sent off-device.</span>
-              </li>
-              <li>
-                <strong>One focused job</strong>
-                <span>Keep Chrome’s real New Tab ready at the far right.</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="brand-visual" aria-label="ZeuTab rightmost New Tab illustration">
-            <div class="icon-frame">
-              <img class="hero-icon" src="/assets/icon128.png" width="176" height="176" alt="ZeuTab icon" />
-            </div>
-            <div class="tab-metaphor" aria-hidden="true">
-              <span class="tab-shape tab-shape-muted"></span>
-              <span class="tab-shape tab-shape-muted"></span>
-              <span class="tab-shape tab-shape-muted"></span>
-              <span class="tab-shape tab-shape-new"><span>+</span></span>
-            </div>
-            <div class="visual-copy">
-              <span class="visual-label">RIGHTMOST NEW TAB</span>
-              <p>One anchor. Always at the edge.</p>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer class="site-footer">
-        <div class="wrap footer-inner">
-          <span>© 2026 ZeuTab</span>
-          <span class="footer-links">
-            <a href="/privacy/">Privacy</a>
-            <a href="mailto:zeutab@zeuleg.dev">zeutab@zeuleg.dev</a>
-          </span>
-        </div>
-      </footer>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZeuTab — New Tab, kept right</title>
+  <meta name="description" content="ZeuTab keeps a native Chrome New Tab ready at the far right of regular browser windows. It manages tab placement without replacing Chrome’s New Tab page.">
+  <link rel="canonical" href="https://zeutab.zeuleg.dev/">
+  <link rel="alternate" hreflang="en" href="https://zeutab.zeuleg.dev/">
+  <link rel="alternate" hreflang="tr" href="https://zeutab.zeuleg.dev/tr/">
+  <link rel="alternate" hreflang="x-default" href="https://zeutab.zeuleg.dev/">
+  <link rel="icon" type="image/png" sizes="128x128" href="/assets/icon128.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="ZeuTab — Home"><img src="/assets/icon128.png" width="40" height="40" alt=""><span>ZeuTab</span></a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/privacy/">Privacy</a>
+        <a href="mailto:zeutab@zeuleg.dev">Support</a>
+      </nav>
+      <nav class="language-switch" aria-label="Language selection"><a href="/" lang="en" hreflang="en" aria-current="page">EN</a><a href="/tr/" lang="tr" hreflang="tr">TR</a></nav>
     </div>
-  </body>
+  </header>
+  <main id="main" class="wrap home-main">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>A New Tab, ready when you need it.</h1>
+        <p class="hero-lede">ZeuTab keeps a native Chrome New Tab ready at the far right of regular browser windows. It manages tab placement without replacing Chrome’s New Tab page.</p>
+        <div class="hero-links">
+          <a class="primary-link" href="https://chromewebstore.google.com/detail/zeutab/ledajppmmfoidadoeiemakaahiecabdc">Chrome Web Store<span aria-hidden="true">↗</span></a>
+          <a class="secondary-link" href="https://github.com/ZeuLeg/ZeuTab">Source code<span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="license"><a href="https://github.com/ZeuLeg/ZeuTab/blob/main/LICENSE">Open source · MIT license</a></p>
+      </div>
+      <figure class="product-figure">
+        <a href="/assets/store-screenshot-en.png"><img src="/assets/store-screenshot-en.png" width="1280" height="800" alt="Chrome tab strip with GitHub, YouTube, Wikipedia, and a highlighted New Tab on the far right."></a>
+        <figcaption>ZeuTab 1.2.0 in a regular Chrome window.</figcaption>
+      </figure>
+    </section>
+    <section class="features" aria-labelledby="features-title">
+      <h2 id="features-title">How ZeuTab works</h2>
+      <div class="feature-grid">
+      <article class="feature"><h3>A ready New Tab</h3><p>Navigate from the rightmost New Tab and a replacement is created automatically.</p></article>
+      <article class="feature"><h3>History-aware</h3><p>Version 1.2.0 preserves tabs with possible navigation history and user-organized tabs. Additional New Tabs may remain.</p></article>
+      <article class="feature"><h3>You stay in control</h3><p>In 1.2.0, management begins only after you enable it. Withdraw consent at any time.</p></article>
+      </div>
+    </section>
+    <section class="privacy-callout" aria-labelledby="local-title">
+      <div>
+        <h2 id="local-title">Your tab data stays on your device.</h2>
+        <p>ZeuTab inspects URLs locally to identify native New Tabs. It does not retain browsing history or transmit tab data. It does not run in Incognito windows.</p>
+      </div>
+      <a class="secondary-link" href="/privacy/">Read the privacy policy<span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 ZeuTab</span>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="/privacy/">Privacy policy</a>
+        <a href="https://github.com/ZeuLeg/ZeuTab">GitHub</a>
+        <a href="mailto:zeutab@zeuleg.dev">zeutab@zeuleg.dev</a>
+      </nav>
+    </div>
+  </footer>
+</body>
 </html>

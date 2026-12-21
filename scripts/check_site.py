@@ -1,0 +1,96 @@
+"""Validate the static site's routes, locale links and privacy-policy structure."""
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit
+import struct
+
+ROOT = Path(__file__).resolve().parents[1]
+ORIGIN = "https://zeutab.zeuleg.dev"
+ROUTES = {
+    "/": ("en", "/", "/tr/"),
+    "/tr/": ("tr", "/", "/tr/"),
+    "/privacy/": ("en", "/privacy/", "/tr/privacy/"),
+    "/tr/privacy/": ("tr", "/privacy/", "/tr/privacy/"),
+}
+SECTIONS = {
+    "overview", "data-accessed", "consent", "session-storage", "sharing",
+    "remote-code", "limited-use", "website-support", "changes", "contact",
+}
+
+
+class Page(HTMLParser):
+    def __init__(self, text):
+        super().__init__(convert_charrefs=True)
+        self.tags = []
+        self.feed(text)
+        self.ids = [attrs["id"] for _, attrs in self.tags if "id" in attrs]
+
+    def handle_starttag(self, tag, attrs):
+        self.tags.append((tag, dict(attrs)))
+
+    def find(self, tag):
+        return [attrs for name, attrs in self.tags if name == tag]
+
+
+def path_for(route):
+    p = ROOT / route.lstrip("/")
+    return p / "index.html" if route.endswith("/") else p
+
+
+def check_site():
+    pages = {route: Page(path_for(route).read_text(encoding="utf-8"))
+             for route in ROUTES}
+    for route, (lang, en, tr) in ROUTES.items():
+        page = pages[route]
+        assert page.find("html")[0]["lang"] == lang, route
+        assert len(page.find("h1")) == 1, route
+        assert len(page.ids) == len(set(page.ids)), route
+        canonical = [a["href"] for a in page.find("link")
+                     if a.get("rel") == "canonical"]
+        assert canonical == [ORIGIN + route], route
+        alternatives = {a["hreflang"]: a["href"] for a in page.find("link")
+                        if a.get("rel") == "alternate"}
+        assert alternatives == {"en": ORIGIN + en, "tr": ORIGIN + tr,
+                                "x-default": ORIGIN + en}, route
+        switches = {a["hreflang"]: a for a in page.find("a") if "hreflang" in a}
+        assert set(switches) == {"en", "tr"}, route
+        assert switches["en"]["href"] == en and switches["tr"]["href"] == tr
+        assert switches[lang]["aria-current"] == "page", route
+        assert not page.find("script"), f"Unexpected script: {route}"
+        for tag, attrs in page.tags:
+            for attr in ("href", "src"):
+                value = attrs.get(attr)
+                if not value:
+                    continue
+                url = urlsplit(value)
+                if url.scheme or url.netloc:
+                    # External navigation is allowed; external assets are not.
+                    assert attr == "href" and (tag == "a" or (tag == "link" and attrs.get("rel") in {"canonical", "alternate"})), (route, value)
+                    continue
+                target = url.path or route
+                assert target.startswith("/"), (route, value)
+                assert path_for(target).is_file(), (route, value)
+                if url.fragment:
+                    assert target in pages and url.fragment in pages[target].ids, (route, value)
+        if route.endswith("privacy/"):
+            articles = page.find("article")
+            assert len(articles) == 1 and articles[0]["lang"] == lang, route
+            headings = {a.get("id") for a in page.find("h2")}
+            assert SECTIONS <= headings, route
+            assert SECTIONS <= {a.get("href", "")[1:] for a in page.find("a")
+                                if a.get("href", "").startswith("#")}, route
+        else:
+            assert any("chromewebstore.google.com/detail/zeutab/" in a.get("href", "")
+                       for a in page.find("a")), route
+            assert any(a.get("src") == "/assets/store-screenshot-en.png"
+                       for a in page.find("img")), route
+        print(f"PASS {route}: links, language, metadata, structure")
+    png = (ROOT / "assets/store-screenshot-en.png").read_bytes()
+    assert png[:8] == b"\x89PNG\r\n\x1a\n"
+    assert struct.unpack(">IIBB", png[16:26]) == (1280, 800, 8, 2)
+    assert (ROOT / "CNAME").read_text().strip() == "zeutab.zeuleg.dev"
+    print("PASS screenshot format and custom domain")
+
+
+if __name__ == "__main__":
+    check_site()
