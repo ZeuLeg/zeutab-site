@@ -1,133 +1,111 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Privacy Policy · ZeuTab</title>
-    <meta
-      name="description"
-      content="ZeuTab privacy policy: local tab processing, temporary session recovery hints, and no transmission of tab data to external servers."
-    />
-    <link rel="icon" type="image/png" sizes="128x128" href="/assets/icon128.png" />
-    <link rel="stylesheet" href="/styles.css" />
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <div class="page-shell">
-      <header class="site-header">
-        <div class="wrap header-inner">
-          <a class="brand" href="/" aria-label="ZeuTab home">
-            <img src="/assets/icon128.png" width="40" height="40" alt="" />
-            <span>ZeuTab</span>
-          </a>
-          <nav class="site-nav" aria-label="Primary navigation">
-            <a href="/">Home</a>
-            <a href="mailto:zeutab@zeuleg.dev">Support</a>
-          </nav>
-        </div>
-      </header>
-
-      <main id="main" class="policy-main">
-        <header class="policy-header">
-          <p class="policy-kicker">Privacy</p>
-          <h1>Privacy Policy</h1>
-          <p class="policy-meta">Last updated: December 21, 2026</p>
-          <nav class="language-links" aria-label="Privacy policy languages">
-            <a class="pill" href="#english">English</a>
-            <a class="pill" href="#turkce">Türkçe</a>
-          </nav>
-        </header>
-
-        <article id="english" class="policy-article">
-          <h2>Overview</h2>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy · ZeuTab</title>
+  <meta name="description" content="ZeuTab privacy policy: local tab processing, consent, and temporary session recovery information.">
+  <link rel="canonical" href="https://zeutab.zeuleg.dev/privacy/">
+  <link rel="alternate" hreflang="en" href="https://zeutab.zeuleg.dev/privacy/">
+  <link rel="alternate" hreflang="tr" href="https://zeutab.zeuleg.dev/tr/privacy/">
+  <link rel="alternate" hreflang="x-default" href="https://zeutab.zeuleg.dev/privacy/">
+  <link rel="icon" type="image/png" sizes="128x128" href="/assets/icon128.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="ZeuTab — Home"><img src="/assets/icon128.png" width="40" height="40" alt=""><span>ZeuTab</span></a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/privacy/" aria-current="page">Privacy</a>
+        <a href="mailto:zeutab@zeuleg.dev">Support</a>
+      </nav>
+      <nav class="language-switch" aria-label="Language selection"><a href="/privacy/" lang="en" hreflang="en" aria-current="page">EN</a><a href="/tr/privacy/" lang="tr" hreflang="tr" id="turkce">TR</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap policy-main">
+    <header class="policy-header">
+      <h1>Privacy Policy</h1>
+      <p class="policy-meta"><time datetime="2026-12-21">Last updated: December 21, 2026</time></p>
+    </header>
+    <section class="privacy-summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">At a glance</h2>
+      <ul>
+        <li>Tab URLs are inspected only on your device.</li>
+        <li>Visited URLs and browsing history are not retained.</li>
+        <li>The extension does not send user data off your device.</li>
+        <li>In 1.2.0, automatic management begins only after consent, which can be withdrawn.</li>
+      </ul>
+    </section>
+    <div class="policy-layout">
+      <aside class="policy-toc">
+        <nav aria-labelledby="toc-title">
+          <h2 id="toc-title">On this page</h2>
+          <ul>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#data-accessed">Data accessed</a></li>
+          <li><a href="#consent">Consent and local settings</a></li>
+          <li><a href="#session-storage">Local session storage</a></li>
+          <li><a href="#sharing">Data transmission and sharing</a></li>
+          <li><a href="#remote-code">Remote code</a></li>
+          <li><a href="#limited-use">Limited Use</a></li>
+          <li><a href="#website-support">Website and voluntary support</a></li>
+          <li><a href="#changes">Changes to this policy</a></li>
+          <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </aside>
+      <article id="english" class="policy-article" lang="en">
+        <h2 id="overview">Overview</h2>
           <p>ZeuTab is a Chrome extension whose single purpose is to keep one unpinned, ungrouped native Chrome New Tab available at the far right of each regular window, including related position and focus behavior. Duplicate eligible New Tabs may be closed; pinned and grouped tabs are preserved. ZeuTab does not operate in Incognito windows. The following paragraphs describe the upcoming 1.2.0 release where indicated; earlier private-store versions do not necessarily have the same controls or history safeguards.</p>
 
-          <h2>Data accessed</h2>
+          <h2 id="data-accessed">Data accessed</h2>
           <p>ZeuTab uses Chrome's <code>tabs</code> permission to access tab information needed to manage browser tabs. In particular, it may inspect a tab's URL or pending URL locally to determine whether that tab is Chrome's New Tab page and to manage tab position and focus. It also uses tab and window IDs, tab index, active state, and pinned/group metadata. In 1.2.0, ZeuTab also checks Split View membership where available and tab update types to avoid unnecessary queries. It does not use the values of tab titles or favicon URLs. Numeric IDs and evidence of whether a New Tab was newly created or organized by the user are kept only in the active worker’s memory for conservative duplicate cleanup, never restored from storage. Tabs with unknown or possible navigation history are preserved; additional New Tabs can remain open. It has no host permissions or content scripts.</p>
           <p>ZeuTab does not access page contents, form data, passwords, or personal communications. It does not maintain a record of visited URLs or browsing history, and does not collect analytics or use tracking or profiling.</p>
 
-          <h2>Consent and local settings</h2>
+          <h2 id="consent">Consent and local settings</h2>
           <p>Starting with 1.2.0, ZeuTab includes an explicit consent screen. Automatic management remains inactive until you choose to enable ZeuTab. Before consent, the worker does not inspect tab event payloads or query or modify tabs. The screen can be reopened from the extension’s toolbar button or Chrome’s extension settings.</p>
           <p>Starting with 1.2.0, ZeuTab stores only a consent version and an onboarding flag in <code>chrome.storage.local</code>. You can withdraw consent at any time from the settings. Once the worker observes withdrawal, it stops initiating tab operations, discards its in-memory controllers, and requests deletion of its session recovery hints. Browser operations already submitted may finish. Existing tabs are not deliberately removed as part of withdrawal.</p>
           <p>The <code>tabs</code> permission is required for ZeuTab’s core functionality and remains granted while the extension is installed and enabled. You can disable or remove the extension using Chrome’s extensions page to stop browser-level access.</p>
 
-          <h2>Local session storage</h2>
+          <h2 id="session-storage">Local session storage</h2>
           <p>ZeuTab uses <code>chrome.storage.session</code> only for temporary recovery information needed when its Manifest V3 service worker restarts.</p>
           <p>This recovery information contains a numeric browser window ID and its last known active tab ID. ZeuTab requests removal of the corresponding hint when a window closes. ZeuTab does not persist visited URLs, page content, or browsing history in extension storage.</p>
           <p>Chrome manages session storage in memory. It is cleared when the extension is disabled, reloaded, or updated, and when the browser restarts.</p>
 
-          <h2>Data transmission and sharing</h2>
+          <h2 id="sharing">Data transmission and sharing</h2>
           <p>ZeuTab does not transmit browser tab data, URLs, browsing activity, or other user data to the developer or to any external server.</p>
           <p>ZeuTab does not sell or share extension user data with third parties or use it for advertising, tracking, profiling, creditworthiness, or personalized recommendations. Local diagnostic messages may be generated in the browser, but the extension does not send them to the developer.</p>
 
-          <h2>Remote code</h2>
+          <h2 id="remote-code">Remote code</h2>
           <p>ZeuTab does not download or execute remotely hosted code. All executable extension code is included in the installed extension package.</p>
 
-          <h2>Limited Use</h2>
+          <h2 id="limited-use">Limited Use</h2>
           <p>ZeuTab's access to browser information is limited to its single user-facing purpose: maintaining the New Tab anchor and related tab-position and focus behavior.</p>
           <p>ZeuTab's use of information obtained from Chrome APIs adheres to the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome Web Store User Data Policy, including its Limited Use requirements</a>.</p>
 
-          <h2>Website and voluntary support</h2>
+          <h2 id="website-support">Website and voluntary support</h2>
           <p>The extension operates separately from this website, which is hosted by GitHub Pages. The site has no site-authored analytics, trackers, or third-party scripts. GitHub logs visitor IP addresses for security purposes; see the <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages data collection notice</a>.</p>
           <p>If you choose to contact support, your email address and the information you voluntarily provide may be used to respond to your request. Please do not include private browsing data.</p>
 
-          <h2>Changes to this policy</h2>
+          <h2 id="changes">Changes to this policy</h2>
           <p>If ZeuTab's data practices change, this privacy policy will be updated before those changes are released.</p>
 
-          <h2>Contact</h2>
+          <h2 id="contact">Contact</h2>
           <p>For privacy questions or support, contact <a href="mailto:zeutab@zeuleg.dev">zeutab@zeuleg.dev</a>.</p>
-        </article>
-
-        <article id="turkce" class="policy-article" lang="tr">
-          <h2>Genel Bakış</h2>
-          <p>ZeuTab, normal Chrome pencerelerinin en sağında sabitlenmemiş ve gruplandırılmamış bir gerçek Yeni Sekme sayfasını hazır tutar ve buna bağlı konum ile odak davranışını yönetir. Fazladan uygun Yeni Sekmeler kapatılabilir; sabitlenmiş ve gruplanmış sekmeler korunur. ZeuTab gizli modda çalışmaz. Aşağıdaki paragraflar belirtildiği yerlerde hazırlanmakta olan 1.2.0 sürümünü açıklar; önceki özel mağaza sürümleri aynı kontrollere veya geçmiş korumalarına sahip olmayabilir.</p>
-
-          <h2>Erişilen veriler</h2>
-          <p>ZeuTab, sekmeleri yönetmek için gerekli bilgilere erişebilmek amacıyla Chrome'un <code>tabs</code> iznini kullanır. Özellikle bir sekmenin Chrome'un Yeni Sekme sayfası olup olmadığını yerel olarak belirlemek ve sekme konumu ile odağını yönetmek için sekmenin URL veya bekleyen URL bilgisini inceleyebilir. Ayrıca pencere ve sekme kimliklerini, sekme sırasını, aktiflik, sabitlenme ve grup bilgilerini kullanır. ZeuTab 1.2.0 sürümünde, mevcut olduğu durumlarda Bölünmüş Görünüm üyeliğini ve gereksiz sorguları önlemek için sekme güncelleme türlerini de kontrol eder. Sekme başlığı ve favicon URL’si değerlerini kullanmaz. Sayısal kimlikler ve bir Yeni Sekmenin yeni oluşturulduğuna veya kullanıcı tarafından düzenlendiğine ilişkin kanıtlar, temkinli fazlalık temizliği için yalnızca çalışan worker belleğinde tutulur; depolamadan geri yüklenmez. Gezinme geçmişi bilinmeyen veya olabilecek sekmeler korunur; ek Yeni Sekmeler açık kalabilir. Site erişim izni (host permission) veya içerik betiği (content script) yoktur.</p>
-          <p>ZeuTab sayfa içeriğine, form verisine, parolalara veya kişisel iletişimlere erişmez. Ziyaret edilen URL’lerin kaydını veya tarama geçmişini tutmaz; analiz, izleme veya profilleme amacıyla veri toplamaz.</p>
-
-          <h2>Onay ve yerel ayarlar</h2>
-          <p>1.2.0 sürümünden itibaren ZeuTab açık bir kullanıcı onayı ekranı içerir. ZeuTab’ı etkinleştirmeyi seçene kadar otomatik sekme yönetimi başlamaz. Onay öncesinde worker sekme olaylarının verilerini incelemez, sekmeleri sorgulamaz veya değiştirmez. Bu ekrana uzantının araç çubuğu düğmesinden veya Chrome’un uzantı ayarlarından tekrar ulaşabilirsiniz.</p>
-          <p>ZeuTab 1.2.0 sürümünden itibaren <code>chrome.storage.local</code> alanında yalnızca onay sürümünü ve başlangıç ekranının gösterildiği bilgisini tutar. Onayınızı istediğiniz zaman ayarlardan geri çekebilirsiniz. Servis worker onayın geri çekildiğini alınca yeni sekme işlemleri başlatmayı durdurur, bellekteki controller’ları bırakır ve oturum kurtarma ipuçlarının silinmesini ister. Chrome’a önceden gönderilen işlemler tamamlanabilir. Onay geri çekme işleminin kendisi mevcut sekmeleri kapatmaz.</p>
-          <p><code>tabs</code> izni ZeuTab’ın temel işlevi için gereklidir ve uzantı kurulu ve etkin kaldığı sürece geçerli kalır. Tarayıcı düzeyinde erişimi durdurmak için Chrome uzantılar sayfasından uzantıyı devre dışı bırakabilir veya kaldırabilirsiniz.</p>
-
-          <h2>Yerel oturum depolaması</h2>
-          <p>ZeuTab, <code>chrome.storage.session</code> alanını yalnızca Manifest V3 servis worker'ı yeniden başladığında gereken geçici kurtarma bilgileri için kullanır.</p>
-          <p>Bu bilgiler, pencere kimliği ve o pencerenin son bilinen aktif sekme kimliğinden oluşur. ZeuTab pencere kapandığında ilgili kurtarma bilgisinin silinmesini ister. ZeuTab ziyaret edilen URL'leri, sayfa içeriğini veya tarama geçmişini uzantı depolamasında kalıcı olarak saklamaz.</p>
-          <p>Oturum depolaması Chrome tarafından bellekte yönetilir; uzantı devre dışı bırakıldığında, yeniden yüklendiğinde veya güncellendiğinde ve tarayıcı yeniden başlatıldığında temizlenir.</p>
-
-          <h2>Veri aktarımı ve paylaşımı</h2>
-          <p>ZeuTab tarayıcı sekmesi verilerini, URL'leri, tarama etkinliğini veya diğer kullanıcı verilerini geliştiriciye ya da herhangi bir harici sunucuya aktarmaz.</p>
-          <p>ZeuTab uzantı kullanıcı verilerini üçüncü taraflara satmaz veya paylaşmaz; reklam, izleme, profilleme, kredi değerliliği veya kişiselleştirilmiş öneriler amacıyla kullanmaz. Tarayıcıda yerel tanılama mesajları oluşabilir ancak uzantı bunları geliştiriciye göndermez.</p>
-
-          <h2>Uzak kod</h2>
-          <p>ZeuTab uzaktan barındırılan kod indirmez veya çalıştırmaz. Çalıştırılabilir tüm uzantı kodu, yüklenen uzantı paketinin içinde bulunur.</p>
-
-          <h2>Sınırlı Kullanım</h2>
-          <p>ZeuTab'ın tarayıcı bilgilerine erişimi yalnızca tek kullanıcıya dönük amacıyla sınırlıdır: Yeni Sekme anchor'ını ve buna bağlı sekme konumu/odak davranışını korumak.</p>
-          <p>ZeuTab, Chrome API’lerinden elde ettiği bilgileri <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Limited Use gereksinimleri dahil Chrome Web Store Kullanıcı Verileri Politikası</a>’na uygun olarak kullanır.</p>
-
-          <h2>Web sitesi ve isteğe bağlı destek</h2>
-          <p>Uzantı GitHub Pages üzerinde barındırılan bu web sitesinden bağımsız çalışır. Sitede tarafımızdan eklenmiş analiz, takip araçları veya üçüncü taraf betikleri yoktur. GitHub güvenlik amacıyla ziyaretçilerin IP adreslerini kaydeder; bkz. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages veri toplama bildirimi</a>.</p>
-          <p>Destekle iletişim kurmayı seçerseniz, e-posta adresiniz ve kendi isteğinizle ilettiğiniz bilgiler talebinizi yanıtlamak için kullanılabilir. Lütfen özel tarama verilerinizi paylaşmayın.</p>
-
-          <h2>Değişiklikler</h2>
-          <p>ZeuTab'ın veri işleme uygulamaları değişirse, bu gizlilik politikası ilgili değişiklikler yayınlanmadan önce güncellenecektir.</p>
-
-          <h2>İletişim</h2>
-          <p>Gizlilik soruları veya destek için <a href="mailto:zeutab@zeuleg.dev">zeutab@zeuleg.dev</a> adresinden iletişime geçebilirsiniz.</p>
-        </article>
-      </main>
-
-      <footer class="site-footer">
-        <div class="wrap footer-inner">
-          <span>© 2026 ZeuTab</span>
-          <span class="footer-links">
-            <a href="/">Home</a>
-            <a href="mailto:zeutab@zeuleg.dev">zeutab@zeuleg.dev</a>
-          </span>
-        </div>
-      </footer>
+      </article>
     </div>
-  </body>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 ZeuTab</span>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="/privacy/">Privacy policy</a>
+        <a href="https://github.com/ZeuLeg/ZeuTab">GitHub</a>
+        <a href="mailto:zeutab@zeuleg.dev">zeutab@zeuleg.dev</a>
+      </nav>
+    </div>
+  </footer>
+</body>
 </html>

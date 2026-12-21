@@ -1,16 +1,27 @@
 # ZeuTab Site
 
-Static website for ZeuTab and its Chrome Web Store privacy policy.
+Static, dependency-free website and privacy policy for ZeuTab, hosted with GitHub Pages at https://zeutab.zeuleg.dev/.
 
-## Deploy with GitHub Pages
-1. Create a public repository named `zeutab-site`.
-2. Upload these files to the repository root.
-3. Settings → Pages → Deploy from a branch → `main` / `(root)`.
-4. Set the custom domain to `zeutab.zeuleg.dev`.
-5. In DNS, create a CNAME: `zeutab` → `zeuleg.github.io`.
-6. Enable HTTPS once available.
+| Route | Language |
+| --- | --- |
+| `/` | English |
+| `/privacy/` | English privacy policy (Chrome Web Store URL; keep stable) |
+| `/tr/` | Turkish |
+| `/tr/privacy/` | Turkish privacy policy |
 
-Chrome Web Store privacy policy URL:
-`https://zeutab.zeuleg.dev/privacy/`
+Each page has a canonical URL, reciprocal language alternatives, and a plain HTML language switch. Keep both policy translations aligned whenever data practices change. The policy distinguishes the upcoming 1.2.0 release from earlier trusted-tester versions. There are no scripts, cookies, analytics, remote fonts, or remotely loaded assets.
 
-No JavaScript, analytics, trackers, remote fonts, or third-party assets are used.
+## Preview and check
+
+Run from the repository root:
+
+```sh
+python3 scripts/check_site.py
+python3 -m http.server 8000
+```
+
+Visit http://localhost:8000/ and check the four routes, both color schemes, and narrow/mobile viewports.
+
+## Deploy
+
+GitHub Pages publishes from `main` (root). Preserve CNAME and HTTPS configuration.
