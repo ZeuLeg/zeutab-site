@@ -22,6 +22,8 @@ python3 -m http.server 8000
 
 Visit http://localhost:8000/ and check the four routes, both color schemes, and narrow/mobile viewports.
 
+When changing `styles.css`, update the `?v=` parameter in all four HTML files to the first 12 hexadecimal characters of its SHA-256 digest. The site check rejects stale versions.
+
 ## Deploy
 
 GitHub Pages publishes from `main` (root). Preserve CNAME and HTTPS configuration.

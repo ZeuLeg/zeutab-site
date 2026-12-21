@@ -1,4 +1,5 @@
 """Validate the static site's routes, locale links and privacy-policy structure."""
+from hashlib import sha256
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -40,6 +41,7 @@ def path_for(route):
 def check_site():
     pages = {route: Page(path_for(route).read_text(encoding="utf-8"))
              for route in ROUTES}
+    css_version = sha256((ROOT / "styles.css").read_bytes()).hexdigest()[:12]
     for route, (lang, en, tr) in ROUTES.items():
         page = pages[route]
         assert page.find("html")[0]["lang"] == lang, route
@@ -56,6 +58,8 @@ def check_site():
         assert set(switches) == {"en", "tr"}, route
         assert switches["en"]["href"] == en and switches["tr"]["href"] == tr
         assert switches[lang]["aria-current"] == "page", route
+        stylesheets = [a["href"] for a in page.find("link") if a.get("rel") == "stylesheet"]
+        assert stylesheets == [f"/styles.css?v={css_version}"], (route, "Stale stylesheet version")
         assert not page.find("script"), f"Unexpected script: {route}"
         for tag, attrs in page.tags:
             for attr in ("href", "src"):
