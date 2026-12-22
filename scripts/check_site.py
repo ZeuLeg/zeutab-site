@@ -7,6 +7,7 @@ import struct
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://zeutab.zeuleg.dev"
+STORE_URL = "https://chromewebstore.google.com/detail/zeutab/ledajppmmfoidadoeiemakaahiecabdc"
 ROUTES = {
     "/": ("en", "/", "/tr/"),
     "/tr/": ("tr", "/", "/tr/"),
@@ -84,10 +85,11 @@ def check_site():
             assert SECTIONS <= {a.get("href", "")[1:] for a in page.find("a")
                                 if a.get("href", "").startswith("#")}, route
         else:
-            assert any("chromewebstore.google.com/detail/zeutab/" in a.get("href", "")
-                       for a in page.find("a")), route
             assert any(a.get("src") == "/assets/store-screenshot-en.png"
                        for a in page.find("img")), route
+        assert any(a.get("href") == STORE_URL for a in page.find("a")), route
+        assert any(a.get("href") == "https://github.com/ZeuLeg/ZeuTab"
+                   for a in page.find("a")), route
         print(f"PASS {route}: links, language, metadata, structure")
     png = (ROOT / "assets/store-screenshot-en.png").read_bytes()
     assert png[:8] == b"\x89PNG\r\n\x1a\n"

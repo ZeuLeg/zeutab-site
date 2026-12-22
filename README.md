@@ -9,7 +9,7 @@ Static, dependency-free website and privacy policy for ZeuTab, hosted with GitHu
 | `/tr/` | Turkish |
 | `/tr/privacy/` | Turkish privacy policy |
 
-Each page has a canonical URL, reciprocal language alternatives, and a plain HTML language switch. Keep both policy translations aligned whenever data practices change. The policy distinguishes the upcoming 1.2.0 release from earlier trusted-tester versions. There are no scripts, cookies, analytics, remote fonts, or remotely loaded assets.
+Each page has a canonical URL, reciprocal language alternatives, and a plain HTML language switch. Keep both policy translations aligned whenever data practices change. The policy distinguishes [ZeuTab 1.2.0 on the Chrome Web Store](https://chromewebstore.google.com/detail/zeutab/ledajppmmfoidadoeiemakaahiecabdc) from earlier trusted-tester versions. There are no scripts, cookies, analytics, remote fonts, or remotely loaded assets.
 
 ## Preview and check
 
