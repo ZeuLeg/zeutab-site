@@ -35,7 +35,7 @@ with sync_playwright() as p:
     if width in (390,1440) and scheme=='light' and route in ('/','/tr/','/guide/','/tr/guide/'):
      for img in page.locator('img').all(): img.scroll_into_view_if_needed();img.evaluate('(im) => im.decode()')
      name=route.strip('/').replace('/','-') or 'en'
-     page.evaluate('window.scrollTo(0,0)')
+     page.evaluate('window.scrollTo(0,0)'); page.mouse.move(0,0)
      page.screenshot(path=str(out/f'{name}-{width}.png'),full_page=True)
    context.close()
    print('PASS',width,scheme,'six routes, images, no horizontal overflow, keyboard FAQ and locale links',flush=True)
