@@ -25,6 +25,7 @@ with sync_playwright() as p:
      def kinds(): return demo.locator('[data-tab]').evaluate_all("(els)=>els.map(e=>e.dataset.kind)")
      def focused(): return demo.locator('[data-tab][aria-pressed=true]').get_attribute('data-kind')
      assert kinds()==['site','site','new'] and focused()=='new'
+     assert demo.locator('[data-tab][data-kind=new]').evaluate("el => { const r=el.getBoundingClientRect(), s=el.parentElement.getBoundingClientRect(); return r.left >= s.left - 1 && r.right <= s.right + 1; }")
      demo.locator('[data-action=open]').click()
      assert kinds()==['site','site','site','new'] and focused()=='site'
      demo.locator('[data-action=close]').click()

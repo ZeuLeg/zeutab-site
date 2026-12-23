@@ -405,3 +405,15 @@ body { line-height:1.6; }
 .demo-actions .demo-reset { margin-left:auto; }
 .demo-status { color:var(--muted); font-size:.95rem; min-height:2.3em; margin-top:.8rem; }
 @media(max-width:600px) { .demo-section { padding-bottom:2.5rem; } .demo-actions button { flex:1 1 calc(50% - .55rem); } .demo-actions .demo-reset { margin-left:0; } .demo-tab { min-width:92px; } }
+
+/* Keep the ready tab visible on small screens; the strip scrolls only for several tabs. */
+.demo-toggle input { appearance:none; flex:0 0 42px; width:42px; height:24px; border:2px solid var(--muted); border-radius:999px; background:var(--tint); cursor:pointer; display:grid; align-items:center; padding:2px; }
+.demo-toggle input::before { content:""; width:15px; height:15px; border-radius:50%; background:var(--muted); transform:translateX(0); }
+.demo-toggle input:checked { background:var(--accent-fill); border-color:var(--accent-fill); }
+.demo-toggle input:checked::before { background:var(--on-accent); transform:translateX(17px); }
+@media(max-width:600px) {
+ .demo-tab { min-width:65px; max-width:112px; flex:1 0 0; padding:.45rem .4rem; gap:.2rem; font-size:.78rem; flex-direction:column; align-items:flex-start; min-height:51px; justify-content:center; }
+ .demo-tab[aria-pressed="true"] { padding:calc(.45rem - 1px) calc(.4rem - 1px); }
+ .demo-tab>span:first-child { overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+ .demo-ready { font-size:.66rem; }
+}

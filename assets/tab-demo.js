@@ -4,7 +4,7 @@
   if (!root) return;
   const tr = document.documentElement.lang === 'tr';
   const words = tr ? {
-    notes: 'Notlar', reading: 'Okuma listesi', fresh: 'Yeni Sekme', active: 'Etkin', ready: 'Hazır',
+    notes: 'Notlar', reading: 'Okuma listesi', fresh: 'Yeni Sekme', active: 'Etkin', ready: 'Hazır', modeOn: 'ZeuTab açık', modeOff: 'ZeuTab kapalı',
     init: 'Bir eylem seçin. En sağdaki Yeni Sekme hazır.',
     enabled: 'ZeuTab etkin. Demo başlangıç durumuna döndü.',
     disabled: 'ZeuTab kapalı. Demo başlangıç durumuna döndü.',
@@ -18,7 +18,7 @@
     addedOff: 'Yeni Sekme açıldı. Öncekiler yerinde kaldı.',
     selected: 'Etkin sekme:', reset: 'Demo başlangıç durumuna döndü.',
   } : {
-    notes: 'Notes', reading: 'Reading list', fresh: 'New Tab', active: 'Active', ready: 'Ready',
+    notes: 'Notes', reading: 'Reading list', fresh: 'New Tab', active: 'Active', ready: 'Ready', modeOn: 'ZeuTab enabled', modeOff: 'ZeuTab disabled',
     init: 'Choose an action. The rightmost New Tab is ready.',
     enabled: 'ZeuTab enabled. The example has reset.',
     disabled: 'ZeuTab disabled. The example has reset.',
@@ -85,7 +85,19 @@
       });
       strip.append(btn);
     }
-    if (focusId !== null) strip.querySelector(`[data-tab="${focusId}"]`)?.focus();
+    by('[data-mode-label]').textContent = enabled() ? words.modeOn : words.modeOff;
+    if (focusId !== null) {
+      strip.querySelector(`[data-tab="${focusId}"]`)?.focus({ preventScroll: true });
+      const btn = strip.querySelector(`[data-tab="${focusId}"]`);
+      if (btn) {
+        const box = btn.getBoundingClientRect();
+        const region = strip.getBoundingClientRect();
+        if (box.left < region.left) strip.scrollLeft -= region.left - box.left;
+        if (box.right > region.right) strip.scrollLeft += box.right - region.right;
+      }
+    } else if (enabled()) {
+      strip.scrollLeft = strip.scrollWidth;
+    }
     // These addresses are literal strings, never loaded or sent.
     by('[data-address]').textContent = active()?.type === 'new' ? 'chrome://newtab' : active()?.title === 'example.com' ? 'example.com' : active()?.title || '';
     by('[data-active-title]').textContent = active()?.title || '';
