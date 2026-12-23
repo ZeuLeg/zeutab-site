@@ -13,7 +13,7 @@ with sync_playwright() as p:
  for width,height in ((320,720),(390,844),(768,1024),(1440,900)):
   for scheme in ('light','dark'):
    context=browser.new_context(viewport={'width':width,'height':height},color_scheme=scheme)
-   page=context.new_page(); errors=[]; page.on('pageerror',lambda e:errors.append(str(e)))
+   page=context.new_page(); errors=[]; requests=[]; page.on('pageerror',lambda e:errors.append(str(e))); page.on('request',lambda req:requests.append(req.url))
    for route in routes:
     resp=page.goto(url+route,wait_until='load'); assert resp.status==200,(route,resp.status)
     assert page.locator('h1').count()==1
@@ -21,6 +21,35 @@ with sync_playwright() as p:
      img.scroll_into_view_if_needed();img.evaluate('(im) => im.decode()');assert img.evaluate('(im) => im.naturalWidth > 0')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(route,width,scheme)
     if route in ('/','/tr/'):
+     demo=page.locator('[data-demo]'); assert demo.is_visible()
+     def kinds(): return demo.locator('[data-tab]').evaluate_all("(els)=>els.map(e=>e.dataset.kind)")
+     def focused(): return demo.locator('[data-tab][aria-pressed=true]').get_attribute('data-kind')
+     assert kinds()==['site','site','new'] and focused()=='new'
+     demo.locator('[data-action=open]').click()
+     assert kinds()==['site','site','site','new'] and focused()=='site'
+     demo.locator('[data-action=close]').click()
+     assert kinds()==['site','site','new'] and focused()=='new'
+     demo.locator('[data-action=move]').click()
+     assert kinds()==['site','site','new']
+     demo.locator('[data-action=add]').click()
+     assert kinds()==['site','site','new'] and focused()=='new'
+     demo.locator('[data-mode]').uncheck()
+     demo.locator('[data-action=open]').click()
+     assert kinds()==['site','site','site'] and focused()=='site'
+     demo.locator('[data-action=close]').click()
+     assert kinds()==['site','site'] and focused()=='site'
+     demo.locator('[data-action=add]').click()
+     demo.locator('[data-action=move]').click()
+     assert kinds()==['new','site','site'] and focused()=='new'
+     demo.locator('[data-action=add]').click()
+     assert kinds().count('new')==2
+     demo.locator('[data-mode]').check()
+     demo.locator('[data-action=open]').focus(); page.keyboard.press('Enter')
+     assert kinds()==['site','site','site','new']
+     demo.locator('[data-action=reset]').click()
+     assert kinds()==['site','site','new'] and focused()=='new'
+     assert page.evaluate('localStorage.length === 0 && sessionStorage.length === 0')
+     assert all(u.startswith(url) for u in requests), requests
      assert page.locator('.visual-feature').count()==4
      for i in range(1,5):
       page.locator(f'label[for="feature-{i}"]').click()
@@ -49,7 +78,7 @@ with sync_playwright() as p:
      suffix = '-dark' if scheme=='dark' else ''
      page.screenshot(path=str(out/f'{name}-{width}{suffix}.png'),full_page=True)
    context.close()
-   print('PASS',width,scheme,'six routes, images, no horizontal overflow, keyboard FAQ and locale links',flush=True)
+   print('PASS',width,scheme,'six routes, images, no horizontal overflow, keyboard FAQ, feature selection, locale links and interactive tab model',flush=True)
  browser.close()
 server.shutdown()
 print('PASS 48 viewport/color/route combinations')

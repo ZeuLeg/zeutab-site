@@ -67,7 +67,12 @@ def check_site():
         assert switches[lang]["aria-current"] == "page", route
         stylesheets = [a["href"] for a in page.find("link") if a.get("rel") == "stylesheet"]
         assert stylesheets == [f"/styles.css?v={css_version}"], (route, "Stale stylesheet version")
-        assert not page.find("script"), f"Unexpected script: {route}"
+        if route in {"/", "/tr/"}:
+            assert page.find("script") == [{"src": "/assets/tab-demo.js", "defer": None}], route
+            assert "demo-title" in page.ids
+            assert any(a.get("role") == "status" for a in page.find("p")), route
+        else:
+            assert not page.find("script"), f"Unexpected script: {route}"
         text = path_for(route).read_text(encoding="utf-8")
         title = re.search(r"<title>(.*?)</title>", text, re.DOTALL).group(1)
         from html import unescape
