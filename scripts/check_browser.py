@@ -23,32 +23,38 @@ with sync_playwright() as p:
     if route in ('/','/tr/'):
      demo=page.locator('[data-demo]'); assert demo.is_visible()
      def kinds(): return demo.locator('[data-tab]').evaluate_all("(els)=>els.map(e=>e.dataset.kind)")
-     def focused(): return demo.locator('[data-tab][aria-pressed=true]').get_attribute('data-kind')
-     assert kinds()==['site','site','new'] and focused()=='new'
+     def focused(): return demo.locator('[data-tab][data-active=true]').get_attribute('data-kind')
+     def active_id(): return demo.locator('[data-tab][data-active=true]').get_attribute('data-tab')
+     def drag_tab(source,target):
+      source.scroll_into_view_if_needed()
+      a=source.bounding_box(); b=target.bounding_box()
+      page.mouse.move(a['x']+a['width']/2,a['y']+a['height']/2)
+      page.mouse.down();page.mouse.move(b['x']+1,b['y']+b['height']/2,steps=12);page.mouse.up()
+     assert kinds()==['site','site','new'] and focused()=='site'
      assert demo.locator('[data-tab][data-kind=new]').evaluate("el => { const r=el.getBoundingClientRect(), s=el.parentElement.getBoundingClientRect(); return r.left >= s.left - 1 && r.right <= s.right + 1; }")
-     demo.locator('[data-action=open]').click()
-     assert kinds()==['site','site','site','new'] and focused()=='site'
-     demo.locator('[data-action=close]').click()
-     assert kinds()==['site','site','new'] and focused()=='new'
-     demo.locator('[data-action=move]').click()
+     drag_tab(demo.locator('[data-kind=new] .demo-tab-select'),demo.locator('[data-kind=site] .demo-tab-select').first)
+     assert kinds()[0]=='new', kinds()
+     page.wait_for_function("document.querySelector('[data-tabs] [data-tab]:nth-last-child(2)').dataset.kind==='new'")
      assert kinds()==['site','site','new']
-     demo.locator('[data-action=add]').click()
-     assert kinds()==['site','site','new'] and focused()=='new'
-     demo.locator('[data-mode]').uncheck()
-     demo.locator('[data-action=open]').click()
-     assert kinds()==['site','site','site'] and focused()=='site'
-     demo.locator('[data-action=close]').click()
-     assert kinds()==['site','site'] and focused()=='site'
-     demo.locator('[data-action=add]').click()
-     demo.locator('[data-action=move]').click()
-     assert kinds()==['new','site','site'] and focused()=='new'
-     demo.locator('[data-action=add]').click()
+     demo.locator('[data-add]').click()
      assert kinds().count('new')==2
-     demo.locator('[data-mode]').check()
-     demo.locator('[data-action=open]').focus(); page.keyboard.press('Enter')
-     assert kinds()==['site','site','site','new']
-     demo.locator('[data-action=reset]').click()
+     page.wait_for_function("document.querySelectorAll('[data-kind=new]').length===1")
      assert kinds()==['site','site','new'] and focused()=='new'
+     demo.locator('[data-kind=site] .demo-tab-select').first.click()
+     selected=active_id()
+     demo.locator('[data-kind=site] .demo-tab-close').nth(1).click()
+     assert active_id()==selected and kinds()==['site','new']
+     demo.locator('[data-kind=site] .demo-tab-close').click()
+     assert kinds()==['new'] and focused()=='new'
+     demo.locator('[data-kind=new] .demo-tab-close').click()
+     assert kinds()==['new']
+     page.reload()
+     demo.locator('[data-kind=new] .demo-tab-select').focus()
+     page.keyboard.press('Alt+ArrowLeft')
+     assert kinds()==['site','new','site']
+     page.wait_for_function("document.querySelector('[data-tabs] [data-tab]:nth-last-child(2)').dataset.kind==='new'")
+     assert kinds()==['site','site','new']
+     assert demo.locator('[data-action]').count()==0
      assert page.evaluate('localStorage.length === 0 && sessionStorage.length === 0')
      assert all(u.startswith(url) for u in requests), requests
      assert page.locator('.visual-feature').count()==4

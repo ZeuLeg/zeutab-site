@@ -24,7 +24,7 @@
   <link rel="alternate" hreflang="tr" href="https://zeutab.zeuleg.dev/tr/">
   <link rel="alternate" hreflang="x-default" href="https://zeutab.zeuleg.dev/">
   <link rel="icon" type="image/png" sizes="128x128" href="/assets/icon128.png">
-  <link rel="stylesheet" href="/styles.css?v=5b6694bcae8b">
+  <link rel="stylesheet" href="/styles.css?v=5cf8eecab40f">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -63,23 +63,15 @@
     <section class="demo-section" aria-labelledby="demo-title">
       <p class="section-label">TRY IT</p>
       <h2 id="demo-title">See the difference for yourself.</h2>
-      <p class="section-description" id="demo-description">Try the simulated tab strip with ZeuTab enabled or disabled. This example does not access or change your actual browser tabs.</p>
+      <p class="section-description" id="demo-description">Drag, select or close the tabs just like in Chrome. ZeuTab automatically keeps them organized.</p>
       <div class="demo-shell" data-demo hidden aria-describedby="demo-description">
-        <div class="demo-toolbar"><span class="demo-badge">Interactive example</span><label class="demo-toggle"><input type="checkbox" role="switch" data-mode checked aria-label="ZeuTab"><span data-mode-label>ZeuTab enabled</span></label></div>
         <div class="demo-browser">
-          <div class="demo-tabstrip" data-tabs role="group" aria-label="Example browser tabs"></div>
-          <div class="demo-address"><span aria-hidden="true">→</span><span data-address aria-label="Example address"></span></div>
-          <div class="demo-content"><span class="demo-content-icon" aria-hidden="true">＋</span><strong data-active-title></strong></div>
+          <div class="demo-tabstrip" data-tabs role="group" aria-label="Example tab strip"></div>
+          <div class="demo-address"><span aria-hidden="true">◎</span><span data-address></span><span class="demo-extension" aria-label="ZeuTab">Z</span></div>
         </div>
-        <div class="demo-actions">
-          <button type="button" data-action="open">Open a site</button>
-          <button type="button" data-action="close">Close active tab</button>
-          <button type="button" data-action="move">Move New Tab left</button>
-          <button type="button" data-action="add">New Tab</button>
-          <button type="button" data-action="reset" class="demo-reset">Reset</button>
-        </div>
-        <p class="demo-status" data-status role="status" aria-live="polite" aria-atomic="true">Ready to try.</p>
+        <p class="demo-status" data-status role="status" aria-live="polite" aria-atomic="true">Interact with the tabs directly.</p>
       </div>
+      <p class="demo-disclaimer">Simulation only. Your actual browser tabs are not affected.</p>
       <noscript><p class="section-description">The interactive example needs JavaScript. You can still view the four illustrated behaviors below.</p></noscript>
     </section>
     <section class="features showcase" aria-labelledby="features-title">

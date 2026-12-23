@@ -1,145 +1,174 @@
-/* An illustrative, in-memory tab model; no browser extension APIs, network or storage. */
+/* Local simulation of ordinary, known-fresh tabs. No real browser access, storage or network. */
 (() => {
   const root = document.querySelector('[data-demo]');
   if (!root) return;
   const tr = document.documentElement.lang === 'tr';
-  const words = tr ? {
-    notes: 'Notlar', reading: 'Okuma listesi', fresh: 'Yeni Sekme', active: 'Etkin', ready: 'Hazır', modeOn: 'ZeuTab açık', modeOff: 'ZeuTab kapalı',
-    init: 'Bir eylem seçin. En sağdaki Yeni Sekme hazır.',
-    enabled: 'ZeuTab etkin. Demo başlangıç durumuna döndü.',
-    disabled: 'ZeuTab kapalı. Demo başlangıç durumuna döndü.',
-    openedOn: 'Site açıldı. ZeuTab en sağda yeni bir Yeni Sekme hazırladı.',
-    openedOff: 'Site açıldı. ZeuTab kapalıyken yeni boş sekme otomatik hazırlanmadı.',
-    closedOn: 'Etkin sekme kapandı. Örnekte ZeuTab odağı hazır Yeni Sekme’ye döndürdü.',
-    closedOff: 'Etkin sekme kapandı. Bu örnekte Chrome komşu sekmeye geçti.',
-    movedOn: 'Yeni Sekme sola taşındı; ZeuTab onu en sağa geri getirdi.',
-    movedOff: 'Yeni Sekme sola taşındı ve orada kaldı.',
-    addedOn: 'Yeni bir boş sekme açıldı. ZeuTab doğrulanmış taze kopyaları bir sekmeye indirdi.',
-    addedOff: 'Yeni Sekme açıldı. Öncekiler yerinde kaldı.',
-    selected: 'Etkin sekme:', reset: 'Demo başlangıç durumuna döndü.',
+  const t = tr ? {
+    fresh: 'Yeni Sekme', close: 'Kapat', add: 'Yeni sekme aç',
+    hint: 'Sekmeleri sürükleyin veya × ile kapatın.',
+    ready: 'ZeuTab yeni sekmeyi en sağda hazır tutuyor.',
+    returned: 'Yeni Sekme kendiliğinden en sağa döndü.',
+    duplicate: 'İki yeni sekme otomatik olarak teke indi.',
+    focused: 'Odak hazır Yeni Sekme’ye döndü.',
+    preserved: 'Arka plan sekmesi kapandı; odak değişmedi.',
+    restored: 'Yeni Sekme tekrar hazırlandı.',
+    moved: 'Sekmeler yeniden sıralandı.',
+    opened: 'Yeni Sekme hazır.',
+    last: 'Bu örnekte son sekme pencereyi kapatmaz.'
   } : {
-    notes: 'Notes', reading: 'Reading list', fresh: 'New Tab', active: 'Active', ready: 'Ready', modeOn: 'ZeuTab enabled', modeOff: 'ZeuTab disabled',
-    init: 'Choose an action. The rightmost New Tab is ready.',
-    enabled: 'ZeuTab enabled. The example has reset.',
-    disabled: 'ZeuTab disabled. The example has reset.',
-    openedOn: 'Site opened. ZeuTab prepared another New Tab at the far right.',
-    openedOff: 'Site opened. With ZeuTab disabled, another blank tab was not prepared automatically.',
-    closedOn: 'Active tab closed. In this example ZeuTab returned focus to the ready New Tab.',
-    closedOff: 'Active tab closed. In this example Chrome selected a neighboring tab.',
-    movedOn: 'New Tab moved left; ZeuTab restored it to the far right.',
-    movedOff: 'New Tab moved left and stayed there.',
-    addedOn: 'A new blank tab opened. ZeuTab reduced verified fresh duplicates to one.',
-    addedOff: 'New Tab opened. The previous tabs remained.',
-    selected: 'Active tab:', reset: 'The example has reset.',
+    fresh: 'New Tab', close: 'Close', add: 'Open new tab',
+    hint: 'Drag the tabs or close them with ×.',
+    ready: 'ZeuTab keeps a New Tab ready at the far right.',
+    returned: 'New Tab returned to the far right automatically.',
+    duplicate: 'Two fresh New Tabs automatically became one.',
+    focused: 'Focus returned to the ready New Tab.',
+    preserved: 'Background tab closed; focus stayed the same.',
+    restored: 'A New Tab is ready again.',
+    moved: 'Tabs reordered.',
+    opened: 'New Tab ready.',
+    last: 'Closing the last tab does not close this simulated window.'
   };
-  const by = (q) => root.querySelector(q);
-  const mode = by('[data-mode]');
-  const strip = by('[data-tabs]');
-  const status = by('[data-status]');
-  let tabs, current, nextId;
-  const newTab = (type, name) => ({ id: nextId++, type, title: name });
-  const active = () => tabs.find((t) => t.id === current);
-  const readyTab = () => [...tabs].reverse().find((t) => t.type === 'new');
-  const enabled = () => mode.checked;
-
-  function reset(message) {
-    nextId = 1;
-    tabs = [newTab('site', words.notes), newTab('site', words.reading), newTab('new', words.fresh)];
-    current = tabs[2].id;
-    render(message);
+  const strip = root.querySelector('[data-tabs]');
+  const status = root.querySelector('[data-status]');
+  const address = root.querySelector('[data-address]');
+  let next = 0, pending, drag;
+  const fresh = () => ({id: ++next, kind: 'new', title: t.fresh, icon: '＋', url: 'chrome://newtab'});
+  const site = (title, icon) => ({id: ++next, kind: 'site', title, icon, url: 'https://' + title});
+  let tabs = [site('example.com', '◉'), site('Wikipedia', 'W'), fresh()];
+  tabs[1].url = 'https://wikipedia.org';
+  let current = tabs[0].id;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const positions = () => new Map([...strip.children].filter(e => e.dataset.tab).map(e => [Number(e.dataset.tab), e.getBoundingClientRect().left]));
+  const currentTab = () => tabs.find(x => x.id === current);
+  const anchor = () => tabs.filter(x => x.kind === 'new').at(-1);
+  function settle(message) {
+    clearTimeout(pending); pending = null;
+    const before = positions();
+    const keyboardFocus = strip.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
+    const a = anchor() || fresh();
+    tabs = tabs.filter(x => x.kind !== 'new').concat(a);
+    if (!currentTab()) current = a.id;
+    render(message, before, keyboardFocus ? current : null);
   }
-
-  // Only the demo's known-fresh New Tabs are modeled. The real extension also protects
-  // potentially history-bearing / pinned / grouped / Split View tabs.
-  function reconcile() {
-    if (!enabled()) return;
-    let anchor = active()?.type === 'new' ? active() : readyTab();
-    if (!anchor) anchor = newTab('new', words.fresh);
-    tabs = tabs.filter((t) => t.type !== 'new');
-    tabs.push(anchor);
-    if (!active()) current = anchor.id;
+  function flush() { if (pending) settle(t.ready); }
+  function later(message) {
+    clearTimeout(pending);
+    pending = setTimeout(() => settle(message), reduced.matches ? 0 : 420);
   }
-
-  function render(message, focusId = null) {
+  function render(message, before = null, focus = null) {
     strip.replaceChildren();
-    const anchor = enabled() ? readyTab() : null;
     for (const tab of tabs) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'demo-tab';
-      btn.dataset.tab = String(tab.id);
-      btn.dataset.kind = tab.type;
-      btn.setAttribute('aria-pressed', String(tab.id === current));
-      const title = document.createElement('span');
-      title.textContent = tab.title;
-      btn.append(title);
-      if (anchor?.id === tab.id) {
-        const badge = document.createElement('span');
-        badge.className = 'demo-ready';
-        badge.textContent = words.ready;
-        btn.append(badge);
-      }
-      btn.addEventListener('click', () => {
+      const el = document.createElement('div');
+      el.className = 'demo-tab';
+      el.dataset.tab = tab.id;
+      el.dataset.kind = tab.kind;
+      el.dataset.active = String(tab.id === current);
+      const select = document.createElement('button');
+      select.type = 'button'; select.className = 'demo-tab-select';
+      select.setAttribute('aria-pressed', String(tab.id === current));
+      select.setAttribute('aria-label', tab.title);
+      const icon = document.createElement('span');
+      icon.className = 'demo-favicon'; icon.textContent = tab.icon; icon.setAttribute('aria-hidden', 'true');
+      const label = document.createElement('span');
+      label.className = 'demo-tab-title'; label.textContent = tab.title;
+      select.append(icon, label);
+      const close = document.createElement('button');
+      close.type = 'button'; close.className = 'demo-tab-close';
+      close.setAttribute('aria-label', t.close + ': ' + tab.title);
+      close.textContent = '×';
+      close.addEventListener('click', () => closeTab(tab.id));
+      select.addEventListener('click', () => {
+        if (drag) return;
         current = tab.id;
-        render(`${words.selected} ${tab.title}.`, tab.id);
+        render(t.ready, null, tab.id);
       });
-      strip.append(btn);
+      select.addEventListener('keydown', e => {
+        if (e.altKey && ['ArrowLeft','ArrowRight'].includes(e.key)) {
+          e.preventDefault(); flush();
+          const index = tabs.findIndex(x => x.id === tab.id);
+          if (index < 0) return;
+          moveTab(tab.id, Math.max(0, Math.min(tabs.length - 1, index + (e.key === 'ArrowLeft' ? -1 : 1))));
+          strip.querySelector('[data-tab="' + tab.id + '"] .demo-tab-select')?.focus({preventScroll:true});
+        } else if (e.key === 'Delete') {
+          e.preventDefault(); closeTab(tab.id, true);
+        }
+      });
+      select.addEventListener('pointerdown', e => beginDrag(e, el, tab.id));
+      el.append(select, close); strip.append(el);
     }
-    by('[data-mode-label]').textContent = enabled() ? words.modeOn : words.modeOff;
-    if (focusId !== null) {
-      strip.querySelector(`[data-tab="${focusId}"]`)?.focus({ preventScroll: true });
-      const btn = strip.querySelector(`[data-tab="${focusId}"]`);
-      if (btn) {
-        const box = btn.getBoundingClientRect();
-        const region = strip.getBoundingClientRect();
-        if (box.left < region.left) strip.scrollLeft -= region.left - box.left;
-        if (box.right > region.right) strip.scrollLeft += box.right - region.right;
+    const add = document.createElement('button');
+    add.type = 'button'; add.className = 'demo-add'; add.dataset.add = '';
+    add.setAttribute('aria-label', t.add); add.textContent = '+';
+    add.addEventListener('click', () => {
+      flush(); const tab = fresh();
+      tabs.push(tab); current = tab.id; render(t.opened);
+      later(t.duplicate);
+    });
+    strip.append(add);
+    if (before && !reduced.matches) {
+      for (const el of strip.querySelectorAll('[data-tab]')) {
+        const dx = (before.get(Number(el.dataset.tab)) ?? el.getBoundingClientRect().left) - el.getBoundingClientRect().left;
+        if (Math.abs(dx) > 1) el.animate([{transform:'translateX(' + dx + 'px)'},{transform:'translateX(0)'}], {duration: 260,easing:'cubic-bezier(.2,.75,.2,1)'});
       }
-    } else if (enabled()) {
-      strip.scrollLeft = strip.scrollWidth;
     }
-    // These addresses are literal strings, never loaded or sent.
-    by('[data-address]').textContent = active()?.type === 'new' ? 'chrome://newtab' : active()?.title === 'example.com' ? 'example.com' : active()?.title || '';
-    by('[data-active-title]').textContent = active()?.title || '';
-    by('[data-action="open"]').disabled = active()?.type !== 'new' || tabs.length >= 5;
-    by('[data-action="close"]').disabled = tabs.length < 2;
-    by('[data-action="move"]').disabled = !readyTab() || tabs.length < 2;
-    by('[data-action="add"]').disabled = !enabled() && tabs.length >= 5;
+    address.textContent = currentTab()?.url || '';
     status.textContent = message;
+    if (focus != null) strip.querySelector('[data-tab="' + focus + '"] .demo-tab-select')?.focus({preventScroll:true});
   }
-
-  mode.addEventListener('change', () => reset(enabled() ? words.enabled : words.disabled));
-  root.addEventListener('click', (e) => {
-    const action = e.target.closest('button[data-action]')?.dataset.action;
-    if (!action) return;
-    if (action === 'reset') { reset(words.reset); return; }
-    if (action === 'open' && active()?.type === 'new' && tabs.length < 5) {
-      active().type = 'site'; active().title = 'example.com';
-      reconcile();
-      render(enabled() ? words.openedOn : words.openedOff);
-    } else if (action === 'close' && tabs.length > 1) {
-      const at = tabs.findIndex((t) => t.id === current);
-      tabs.splice(at, 1);
-      if (enabled()) {
-        reconcile();
-        current = readyTab().id;
-      } else {
-        current = tabs[Math.max(0, at - 1)].id;
-      }
-      render(enabled() ? words.closedOn : words.closedOff);
-    } else if (action === 'move' && readyTab() && tabs.length > 1) {
-      const tab = readyTab();
-      tabs = [tab, ...tabs.filter((t) => t.id !== tab.id)];
-      reconcile();
-      render(enabled() ? words.movedOn : words.movedOff);
-    } else if (action === 'add' && (enabled() || tabs.length < 5)) {
-      const tab = newTab('new', words.fresh);
-      tabs.push(tab);
-      current = tab.id;
-      reconcile();
-      render(enabled() ? words.addedOn : words.addedOff);
-    }
-  });
+  function closeTab(id, keyboard = false) {
+    flush();
+    const old = tabs.find(x => x.id === id);
+    if (!old) return;
+    if (tabs.length === 1) { status.textContent = t.last; return; }
+    const wasActive = current === id;
+    const before = positions();
+    tabs = tabs.filter(x => x.id !== id);
+    let a = anchor();
+    if (!a) { a = fresh(); tabs.push(a); }
+    if (wasActive) current = a.id;
+    render(old.kind === 'new' ? t.restored : wasActive ? t.focused : t.preserved, before, keyboard ? current : null);
+  }
+  function moveTab(id, index) {
+    const from = tabs.findIndex(x => x.id === id);
+    if (from < 0 || from === index) return;
+    const before = positions();
+    const [tab] = tabs.splice(from, 1); tabs.splice(index, 0, tab);
+    render(t.moved, before);
+    if (tabs.at(-1)?.kind !== 'new') later(t.returned);
+  }
+  function beginDrag(e, el, id) {
+    if (e.button !== 0 || !e.isPrimary || drag || pending) return;
+    const target = e.currentTarget;
+    const rect = el.getBoundingClientRect();
+    drag = {id, start: e.clientX, rect, el, active:false, pointer:e.pointerId};
+    target.setPointerCapture(e.pointerId);
+    const onMove = ev => {
+      if (!drag || ev.pointerId !== drag.pointer) return;
+      const dx = ev.clientX - drag.start;
+      if (Math.abs(dx) < 5 && !drag.active) return;
+      drag.active = true; el.classList.add('is-dragging');
+      const bounds = strip.getBoundingClientRect();
+      const offset = Math.min(bounds.right - rect.right - 25, Math.max(bounds.left - rect.left, dx));
+      el.style.transform = 'translateX(' + offset + 'px)';
+    };
+    const finish = ev => {
+      if (!drag || ev.pointerId !== drag.pointer) return;
+      const d = drag; drag = null;
+      target.removeEventListener('pointermove', onMove);
+      target.removeEventListener('pointerup', finish);
+      target.removeEventListener('pointercancel', finish);
+      el.classList.remove('is-dragging'); el.style.transform = '';
+      if (ev.type === 'pointercancel' || !d.active) return;
+      const center = d.rect.left + d.rect.width/2 + ev.clientX - d.start;
+      const others = [...strip.querySelectorAll('[data-tab]')].filter(x => Number(x.dataset.tab) !== id);
+      const index = others.filter(x => { const r=x.getBoundingClientRect(); return center > r.left + r.width/2; }).length;
+      if (tabs.findIndex(x => x.id === id) === index) render(t.ready);
+      else moveTab(id,index);
+    };
+    target.addEventListener('pointermove',onMove);
+    target.addEventListener('pointerup',finish);
+    target.addEventListener('pointercancel',finish);
+  }
   root.hidden = false;
-  reset(words.init);
+  render(t.hint);
 })();
