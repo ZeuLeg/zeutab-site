@@ -84,10 +84,25 @@ def check_site():
             assert SECTIONS <= headings, route
             assert SECTIONS <= {a.get("href", "")[1:] for a in page.find("a")
                                 if a.get("href", "").startswith("#")}, route
+            # Both public policies must disclose the separately hosted website's
+            # edge-managed analytics and security infrastructure.
+            hrefs = {a.get("href") for a in page.find("a")}
+            assert {
+                "https://www.cloudflare.com/web-analytics/",
+                "https://developers.cloudflare.com/speed/observatory/rum-beacon/",
+                "https://www.cloudflare.com/privacypolicy/",
+                "https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/",
+            } <= hrefs, (route, "Missing Cloudflare privacy disclosure")
+            text = path_for(route).read_text(encoding="utf-8")
+            disclosure = {
+                "en": "This website uses Cloudflare Web Analytics separately",
+                "tr": "uzantıdan bağımsız olarak Cloudflare Web Analytics",
+            }
+            assert disclosure[lang] in text, route
         else:
             assert any(a.get("src") == "/assets/store-screenshot-en.png"
                        for a in page.find("img")), route
-        assert any(a.get("href") == STORE_URL for a in page.find("a")), route
+        assert any(a.get("href") == f"{STORE_URL}?hl={lang}" for a in page.find("a")), route
         assert any(a.get("href") == "https://github.com/ZeuLeg/ZeuTab"
                    for a in page.find("a")), route
         print(f"PASS {route}: links, language, metadata, structure")

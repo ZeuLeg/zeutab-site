@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gizlilik Politikası · ZeuTab</title>
-  <meta name="description" content="ZeuTab gizlilik politikası: yerel sekme işlemleri, onay ve geçici oturum bilgileri.">
+  <meta name="description" content="ZeuTab gizlilik politikası: uzantının yerel verileri, onay, geçici kurtarma bilgileri ve ayrı web sitesi analitiği.">
   <link rel="canonical" href="https://zeutab.zeuleg.dev/tr/privacy/">
   <link rel="alternate" hreflang="en" href="https://zeutab.zeuleg.dev/privacy/">
   <link rel="alternate" hreflang="tr" href="https://zeutab.zeuleg.dev/tr/privacy/">
@@ -27,7 +27,7 @@
   <main id="main" class="wrap policy-main">
     <header class="policy-header">
       <h1>Gizlilik Politikası</h1>
-      <p class="policy-meta"><time datetime="2026-12-22">Son güncelleme: 22 Aralık 2026</time></p>
+      <p class="policy-meta"><time datetime="2026-12-23">Son güncelleme: 23 Aralık 2026</time></p>
     </header>
     <section class="privacy-summary" aria-labelledby="summary-title">
       <h2 id="summary-title">Kısaca</h2>
@@ -35,7 +35,8 @@
         <li>Sekme URL’leri yalnızca cihaz üzerinde incelenir.</li>
         <li>Ziyaret edilen URL’lerin veya tarama geçmişinin kaydı tutulmaz.</li>
         <li>Eklenti kullanıcı verilerini cihaz dışına göndermez.</li>
-        <li>1.2.0 sürümünde otomatik yönetim yalnızca onayınızla başlar ve onay geri çekilebilir.</li>
+        <li>Otomatik sekme yönetimi yalnızca ZeuTab’ı etkinleştirdiğinizde başlar ve istediğiniz zaman kapatılabilir.</li>
+        <li>Bu web sitesinde, uzantıdan bağımsız olarak Cloudflare Web Analytics kullanılır. <a href="#website-support">Ayrıntıları okuyun.</a></li>
       </ul>
     </section>
     <div class="policy-layout">
@@ -58,19 +59,23 @@
       </aside>
       <article id="turkce" class="policy-article" lang="tr">
         <h2 id="overview">Genel Bakış</h2>
-          <p>ZeuTab, normal Chrome pencerelerinin en sağında sabitlenmemiş ve gruplandırılmamış bir gerçek Yeni Sekme sayfasını hazır tutar ve buna bağlı konum ile odak davranışını yönetir. Fazladan uygun Yeni Sekmeler kapatılabilir; sabitlenmiş ve gruplanmış sekmeler korunur. ZeuTab gizli modda çalışmaz. Aşağıdaki paragraflar belirtildiği yerlerde <a href="https://chromewebstore.google.com/detail/zeutab/ledajppmmfoidadoeiemakaahiecabdc">ZeuTab 1.2.0</a> sürümünü açıklar; önceki özel mağaza sürümleri aynı kontrollere veya geçmiş korumalarına sahip olmayabilir.</p>
+          <p>ZeuTab’ın tek amacı, normal Chrome pencerelerinde tarayıcının kendi Yeni Sekme sayfasını en sağda hazır tutmak ve buna bağlı sekme konumu ile odağını yönetmektir. Yeni oluşturulduğu bilinen, uygun fazladan Yeni Sekmeleri kapatabilir. Sabitlenmiş, gruplanmış veya Bölünmüş Görünüm içindeki sekmeler ile gezinme geçmişi olabilecek sekmeler korunur. ZeuTab gizli modda çalışmaz.</p>
+          <p>Bu politika <a href="https://chromewebstore.google.com/detail/zeutab/ledajppmmfoidadoeiemakaahiecabdc?hl=tr">Chrome Web Mağazası’ndaki herkese açık ZeuTab sürümü</a> (1.2.0 ve sonrası) için geçerlidir. Daha önceki özel test sürümleri farklı davranabilir.</p>
 
           <h2 id="data-accessed">Erişilen veriler</h2>
-          <p>ZeuTab, sekmeleri yönetmek için gerekli bilgilere erişebilmek amacıyla Chrome'un <code>tabs</code> iznini kullanır. Özellikle bir sekmenin Chrome'un Yeni Sekme sayfası olup olmadığını yerel olarak belirlemek ve sekme konumu ile odağını yönetmek için sekmenin URL veya bekleyen URL bilgisini inceleyebilir. Ayrıca pencere ve sekme kimliklerini, sekme sırasını, aktiflik, sabitlenme ve grup bilgilerini kullanır. ZeuTab 1.2.0 sürümünde, mevcut olduğu durumlarda Bölünmüş Görünüm üyeliğini ve gereksiz sorguları önlemek için sekme güncelleme türlerini de kontrol eder. Sekme başlığı ve favicon URL’si değerlerini kullanmaz. Sayısal kimlikler ve bir Yeni Sekmenin yeni oluşturulduğuna veya kullanıcı tarafından düzenlendiğine ilişkin kanıtlar, temkinli fazlalık temizliği için yalnızca çalışan worker belleğinde tutulur; depolamadan geri yüklenmez. Gezinme geçmişi bilinmeyen veya olabilecek sekmeler korunur; ek Yeni Sekmeler açık kalabilir. Site erişim izni (host permission) veya içerik betiği (content script) yoktur.</p>
-          <p>ZeuTab sayfa içeriğine, form verisine, parolalara veya kişisel iletişimlere erişmez. Ziyaret edilen URL’lerin kaydını veya tarama geçmişini tutmaz; analiz, izleme veya profilleme amacıyla veri toplamaz.</p>
+          <p>ZeuTab, Chrome’un kendi Yeni Sekme sayfalarını tanımak ve sekme konumu ile odağını yönetmek için <code>tabs</code> iznini kullanır. Chrome bu izni “tarama geçmişi” erişimi olarak gösterebilir. ZeuTab, sekmenin mevcut veya açılmakta olan adresini yalnızca cihazınızda inceler; ziyaret edilen adresleri kaydetmez veya dışarı göndermez.</p>
+          <p>Ayrıca pencere ve sekme kimliklerini, sekme sırasını, etkinlik durumunu, sabitleme ve grup bilgilerini, mevcutsa Bölünmüş Görünüm bilgisini ve sekme güncelleme türlerini kullanır. Sekme başlıklarının veya site simgesi adreslerinin içeriğini kullanmaz.</p>
+          <p>Gezinme geçmişi olabilecek sekmeleri kapatmamak için sayısal kimlikler ile Yeni Sekmelerin yeni oluşturulduğu veya kullanıcı tarafından düzenlendiğine ilişkin bilgileri yalnızca çalışan arka plan sürecinin belleğinde tutar. Kapatma kararında kullanılan bu bilgiler depolamadan geri yüklenmez. Bu nedenle ek Yeni Sekmeler açık kalabilir.</p>
+          <p>ZeuTab’ın site erişim izni (host permission) veya içerik betiği (content script) yoktur.</p>
+          <p>Uzantı sayfa içeriğine, form verilerine, parolalara veya kişisel iletişimlere erişmez. Ziyaret edilen adresleri veya tarama geçmişini saklamaz; kullanım analizi yapmaz, kullanıcıları izlemez veya profillemez.</p>
 
           <h2 id="consent">Onay ve yerel ayarlar</h2>
-          <p>1.2.0 sürümünden itibaren ZeuTab açık bir kullanıcı onayı ekranı içerir. ZeuTab’ı etkinleştirmeyi seçene kadar otomatik sekme yönetimi başlamaz. Onay öncesinde worker sekme olaylarının verilerini incelemez, sekmeleri sorgulamaz veya değiştirmez. Bu ekrana uzantının araç çubuğu düğmesinden veya Chrome’un uzantı ayarlarından tekrar ulaşabilirsiniz.</p>
-          <p>ZeuTab 1.2.0 sürümünden itibaren <code>chrome.storage.local</code> alanında yalnızca onay sürümünü ve başlangıç ekranının gösterildiği bilgisini tutar. Onayınızı istediğiniz zaman ayarlardan geri çekebilirsiniz. Servis worker onayın geri çekildiğini alınca yeni sekme işlemleri başlatmayı durdurur, bellekteki controller’ları bırakır ve oturum kurtarma ipuçlarının silinmesini ister. Chrome’a önceden gönderilen işlemler tamamlanabilir. Onay geri çekme işleminin kendisi mevcut sekmeleri kapatmaz.</p>
+          <p>ZeuTab, sekmeleri yönetmeye başlamadan önce onayınızı ister. Etkinleştirene kadar arka plan süreci sekme olaylarının verilerini incelemez, sekmeleri sorgulamaz veya değiştirmez. Ayarlara uzantının araç çubuğundaki simgesinden veya Chrome’un uzantı ayarlarından tekrar ulaşabilirsiniz.</p>
+          <p>ZeuTab, <code>chrome.storage.local</code> alanında yalnızca onay sürümünü ve karşılama ekranının gösterilip gösterilmediğini tutar. İstediğiniz zaman ayarlardan onayınızı geri çekebilirsiniz. Arka plan süreci bu değişikliği aldığında yeni sekme işlemleri başlatmayı bırakır, belleğindeki sekme yönetim bilgilerini temizler ve geçici kurtarma bilgilerinin silinmesini ister. Chrome’a önceden iletilen işlemler yine de tamamlanabilir. Onayı geri çekmek tek başına mevcut sekmeleri kapatmaz.</p>
           <p><code>tabs</code> izni ZeuTab’ın temel işlevi için gereklidir ve uzantı kurulu ve etkin kaldığı sürece geçerli kalır. Tarayıcı düzeyinde erişimi durdurmak için Chrome uzantılar sayfasından uzantıyı devre dışı bırakabilir veya kaldırabilirsiniz.</p>
 
           <h2 id="session-storage">Yerel oturum depolaması</h2>
-          <p>ZeuTab, <code>chrome.storage.session</code> alanını yalnızca Manifest V3 servis worker'ı yeniden başladığında gereken geçici kurtarma bilgileri için kullanır.</p>
+          <p>ZeuTab, <code>chrome.storage.session</code> alanını yalnızca arka plan süreci (Manifest V3 service worker) yeniden başladığında gereken geçici kurtarma bilgileri için kullanır.</p>
           <p>Bu bilgiler, pencere kimliği ve o pencerenin son bilinen aktif sekme kimliğinden oluşur. ZeuTab pencere kapandığında ilgili kurtarma bilgisinin silinmesini ister. ZeuTab ziyaret edilen URL'leri, sayfa içeriğini veya tarama geçmişini uzantı depolamasında kalıcı olarak saklamaz.</p>
           <p>Oturum depolaması Chrome tarafından bellekte yönetilir; uzantı devre dışı bırakıldığında, yeniden yüklendiğinde veya güncellendiğinde ve tarayıcı yeniden başlatıldığında temizlenir.</p>
 
@@ -82,11 +87,13 @@
           <p>ZeuTab uzaktan barındırılan kod indirmez veya çalıştırmaz. Çalıştırılabilir tüm uzantı kodu, yüklenen uzantı paketinin içinde bulunur.</p>
 
           <h2 id="limited-use">Sınırlı Kullanım</h2>
-          <p>ZeuTab'ın tarayıcı bilgilerine erişimi yalnızca tek kullanıcıya dönük amacıyla sınırlıdır: Yeni Sekme anchor'ını ve buna bağlı sekme konumu/odak davranışını korumak.</p>
+          <p>ZeuTab’ın tarayıcı bilgilerine erişimi tek amacıyla sınırlıdır: Yeni Sekmeyi hazır tutmak ve buna bağlı sekme konumu ile odağını yönetmek.</p>
           <p>ZeuTab, Chrome API’lerinden elde ettiği bilgileri <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Limited Use gereksinimleri dahil Chrome Web Store Kullanıcı Verileri Politikası</a>’na uygun olarak kullanır.</p>
 
           <h2 id="website-support">Web sitesi ve isteğe bağlı destek</h2>
-          <p>Uzantı GitHub Pages üzerinde barındırılan bu web sitesinden bağımsız çalışır. Sitede tarafımızdan eklenmiş analiz, takip araçları veya üçüncü taraf betikleri yoktur. GitHub güvenlik amacıyla ziyaretçilerin IP adreslerini kaydeder; bkz. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages veri toplama bildirimi</a>.</p>
+          <p>Uzantı bu web sitesinden bağımsız çalışır. Web sitesinin ziyaretlerini ve performansını anlamak, kullanım deneyimini iyileştirmek için <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> kullanırız. Cloudflare’ın web sitesine eklediği ölçüm betiği; ziyaret edilen sayfanın adresini, tarayıcının ilettiği yönlendirme bilgisini, her sayfa yüklemesine özel kimliği ve sayfa yükleme hızı gibi performans ölçümlerini gönderebilir. Bu yalnızca web sitesiyle ilgilidir; ZeuTab uzantısı bu hizmete sekme verilerini veya tarama geçmişinizi göndermez.</p>
+          <p>Cloudflare’ın açıklamasına göre analiz betiği çerezleri veya tarayıcı depolamasını okumaz, bunlara veri yazmaz ve analiz amacıyla kişileri tanımlamak için tarayıcı parmak izi çıkarmaz. Analiz hizmetine ulaşan kaynak IP adresi Cloudflare ağında atılır. Ölçümler başka bir ülkede veya bölgede işlenebilir. Bkz. <a href="https://developers.cloudflare.com/speed/observatory/rum-beacon/">Cloudflare ölçüm betiğinin veri işleme açıklaması</a>.</p>
+          <p>Bu web sitesi GitHub Pages üzerinde barındırılır ve Cloudflare üzerinden sunulur. Bu sağlayıcılar siteyi sunmak ve korumak için IP adresi ve istek bilgileri gibi bağlantı verilerini işleyebilir. GitHub ziyaretçi IP adreslerini güvenlik amacıyla kaydeder. Cloudflare gerekli güvenlik çerezlerini kullanabilir ve bu sitede e-posta adresi koruması sağlar. Bu altyapı işlevleri web analitiğinden ayrıdır. Bkz. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages veri toplama bildirimi</a>, <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare gizlilik politikası</a> ve <a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/">çerez belgeleri</a>.</p>
           <p>Destekle iletişim kurmayı seçerseniz, e-posta adresiniz ve kendi isteğinizle ilettiğiniz bilgiler talebinizi yanıtlamak için kullanılabilir. Lütfen özel tarama verilerinizi paylaşmayın.</p>
 
           <h2 id="changes">Değişiklikler</h2>

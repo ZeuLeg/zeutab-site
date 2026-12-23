@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy · ZeuTab</title>
-  <meta name="description" content="ZeuTab privacy policy: local tab processing, consent, and temporary session recovery information.">
+  <meta name="description" content="ZeuTab privacy policy: local extension data, consent, temporary recovery information, and separate website analytics.">
   <link rel="canonical" href="https://zeutab.zeuleg.dev/privacy/">
   <link rel="alternate" hreflang="en" href="https://zeutab.zeuleg.dev/privacy/">
   <link rel="alternate" hreflang="tr" href="https://zeutab.zeuleg.dev/tr/privacy/">
@@ -27,7 +27,7 @@
   <main id="main" class="wrap policy-main">
     <header class="policy-header">
       <h1>Privacy Policy</h1>
-      <p class="policy-meta"><time datetime="2026-12-22">Last updated: December 22, 2026</time></p>
+      <p class="policy-meta"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </header>
     <section class="privacy-summary" aria-labelledby="summary-title">
       <h2 id="summary-title">At a glance</h2>
@@ -35,7 +35,8 @@
         <li>Tab URLs are inspected only on your device.</li>
         <li>Visited URLs and browsing history are not retained.</li>
         <li>The extension does not send user data off your device.</li>
-        <li>In 1.2.0, automatic management begins only after consent, which can be withdrawn.</li>
+        <li>Automatic tab management begins only after you enable ZeuTab and can be turned off at any time.</li>
+        <li>This website uses Cloudflare Web Analytics separately from the extension. <a href="#website-support">Learn more.</a></li>
       </ul>
     </section>
     <div class="policy-layout">
@@ -58,15 +59,19 @@
       </aside>
       <article id="english" class="policy-article" lang="en">
         <h2 id="overview">Overview</h2>
-          <p>ZeuTab is a Chrome extension whose single purpose is to keep one unpinned, ungrouped native Chrome New Tab available at the far right of each regular window, including related position and focus behavior. Duplicate eligible New Tabs may be closed; pinned and grouped tabs are preserved. ZeuTab does not operate in Incognito windows. The following paragraphs describe <a href="https://chromewebstore.google.com/detail/zeutab/ledajppmmfoidadoeiemakaahiecabdc">ZeuTab 1.2.0</a> where indicated; earlier private-store versions do not necessarily have the same controls or history safeguards.</p>
+          <p>ZeuTab’s single purpose is to keep Chrome’s own New Tab page ready at the far right of each regular window and manage related tab placement and focus. It may close eligible, freshly created duplicate New Tabs. Pinned, grouped and Split View tabs, as well as tabs whose navigation history may not be empty, are preserved. ZeuTab does not work in Incognito windows.</p>
+          <p>This policy describes the public <a href="https://chromewebstore.google.com/detail/zeutab/ledajppmmfoidadoeiemakaahiecabdc?hl=en">Chrome Web Store version of ZeuTab</a> (1.2.0 and later). Earlier private test versions may behave differently.</p>
 
           <h2 id="data-accessed">Data accessed</h2>
-          <p>ZeuTab uses Chrome's <code>tabs</code> permission to access tab information needed to manage browser tabs. In particular, it may inspect a tab's URL or pending URL locally to determine whether that tab is Chrome's New Tab page and to manage tab position and focus. It also uses tab and window IDs, tab index, active state, and pinned/group metadata. In 1.2.0, ZeuTab also checks Split View membership where available and tab update types to avoid unnecessary queries. It does not use the values of tab titles or favicon URLs. Numeric IDs and evidence of whether a New Tab was newly created or organized by the user are kept only in the active worker’s memory for conservative duplicate cleanup, never restored from storage. Tabs with unknown or possible navigation history are preserved; additional New Tabs can remain open. It has no host permissions or content scripts.</p>
-          <p>ZeuTab does not access page contents, form data, passwords, or personal communications. It does not maintain a record of visited URLs or browsing history, and does not collect analytics or use tracking or profiling.</p>
+          <p>ZeuTab uses Chrome’s <code>tabs</code> permission to identify Chrome’s own New Tab pages and manage tab placement and focus. Chrome may describe this permission as access to browsing history. ZeuTab may inspect a tab’s current or pending URL on your device, but it does not record visited URLs or send them anywhere.</p>
+          <p>It also uses tab and window IDs, tab positions, active state, information about pinned and grouped tabs, Split View membership where available, and tab update types. It does not use the values of tab titles or site icon URLs.</p>
+          <p>To avoid closing tabs that may have navigation history, ZeuTab keeps numeric IDs and evidence of freshly created or user-organized New Tabs only in the active background process’s memory. It never restores this cleanup evidence from storage. Extra New Tabs may therefore remain open.</p>
+          <p>ZeuTab has no host permissions or content scripts.</p>
+          <p>The extension does not access page contents, form data, passwords or personal communications. It does not retain visited URLs or browsing history, collect analytics, track or profile users.</p>
 
           <h2 id="consent">Consent and local settings</h2>
-          <p>Starting with 1.2.0, ZeuTab includes an explicit consent screen. Automatic management remains inactive until you choose to enable ZeuTab. Before consent, the worker does not inspect tab event payloads or query or modify tabs. The screen can be reopened from the extension’s toolbar button or Chrome’s extension settings.</p>
-          <p>Starting with 1.2.0, ZeuTab stores only a consent version and an onboarding flag in <code>chrome.storage.local</code>. You can withdraw consent at any time from the settings. Once the worker observes withdrawal, it stops initiating tab operations, discards its in-memory controllers, and requests deletion of its session recovery hints. Browser operations already submitted may finish. Existing tabs are not deliberately removed as part of withdrawal.</p>
+          <p>ZeuTab asks for your consent before it starts managing tabs. Until you enable it, its background process does not inspect tab event data or query or modify tabs. You can reopen settings from the extension’s toolbar button or Chrome’s extension settings.</p>
+          <p>ZeuTab stores only your consent version and whether the welcome screen was shown in <code>chrome.storage.local</code>. You can withdraw consent at any time in settings. When its background process receives that change, ZeuTab stops starting new tab operations, clears its in-memory tab management state and requests deletion of the temporary recovery information. Operations already submitted to Chrome may still finish. Withdrawing consent does not itself close existing tabs.</p>
           <p>The <code>tabs</code> permission is required for ZeuTab’s core functionality and remains granted while the extension is installed and enabled. You can disable or remove the extension using Chrome’s extensions page to stop browser-level access.</p>
 
           <h2 id="session-storage">Local session storage</h2>
@@ -82,11 +87,13 @@
           <p>ZeuTab does not download or execute remotely hosted code. All executable extension code is included in the installed extension package.</p>
 
           <h2 id="limited-use">Limited Use</h2>
-          <p>ZeuTab's access to browser information is limited to its single user-facing purpose: maintaining the New Tab anchor and related tab-position and focus behavior.</p>
+          <p>ZeuTab's access to browser information is limited to its single user-facing purpose: keeping a New Tab ready and managing the related tab placement and focus.</p>
           <p>ZeuTab's use of information obtained from Chrome APIs adheres to the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome Web Store User Data Policy, including its Limited Use requirements</a>.</p>
 
           <h2 id="website-support">Website and voluntary support</h2>
-          <p>The extension operates separately from this website, which is hosted by GitHub Pages. The site has no site-authored analytics, trackers, or third-party scripts. GitHub logs visitor IP addresses for security purposes; see the <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages data collection notice</a>.</p>
+          <p>The extension works independently of this website. We use <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> to understand visits to this website and improve its performance. Cloudflare adds a measurement script to the website that can send the visited page address, referrer information, a per-page-load ID and browser performance measurements, such as page loading speed. This concerns this website only; the ZeuTab extension does not send any tab information or browsing history to this service.</p>
+          <p>According to Cloudflare, its analytics script does not read or write cookies or browser storage and does not fingerprint people to identify them for analytics. Cloudflare discards the source IP address received by its analytics service at its network edge. Measurements may be processed in a different country or region. See <a href="https://developers.cloudflare.com/speed/observatory/rum-beacon/">how Cloudflare’s measurement script handles data</a>.</p>
+          <p>This website is hosted by GitHub Pages and delivered through Cloudflare. These providers may process connection information, such as IP addresses and request details, to deliver and protect the site. GitHub records visitor IP addresses for security. Cloudflare may use necessary security cookies and provides email-address protection on this site. These infrastructure functions are separate from website analytics. See the <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages data collection notice</a>, <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a> and <a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/">its cookie documentation</a>.</p>
           <p>If you choose to contact support, your email address and the information you voluntarily provide may be used to respond to your request. Please do not include private browsing data.</p>
 
           <h2 id="changes">Changes to this policy</h2>
