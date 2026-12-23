@@ -338,3 +338,39 @@ body { line-height:1.6; }
  .start-section { margin-bottom:2rem; }
  .trust-panel { margin-bottom:2rem; }
 }
+
+/* Design E — semantic colour system, not decorative colour repetition. */
+:root {
+ --bg:#fcfdff; --surface:#f5f7fa; --text:#142238; --muted:#4b5b70;
+ --line:#d6deea; --accent:#234dbb; --accent-fill:#2354cf; --on-accent:#fff;
+ --focus:#2456cc; --tint:#edf2fa; --shadow:0 14px 42px rgba(15,29,52,.11);
+ --trust-bg:#123c43; --trust-deep:#102c37; --trust-ink:#f5fcfc; --trust-muted:#d0e9e7;
+ --trust-accent:#ade3d9; --trust-tint:#e8f6f3; --trust-text:#17645b;
+}
+@media (prefers-color-scheme: dark) {
+ :root {
+  --bg:#101721; --surface:#182231; --text:#edf3fb; --muted:#b7c4d7;
+  --line:#37475d; --accent:#a9c8ff; --accent-fill:#a9c8ff; --on-accent:#101d32;
+  --focus:#a9c8ff; --tint:#1a2a43; --shadow:0 16px 44px rgba(0,0,0,.28);
+  --trust-bg:#123c43; --trust-deep:#102c37; --trust-ink:#f5fcfc; --trust-muted:#d0e9e7;
+  --trust-accent:#ade3d9; --trust-tint:#173b37; --trust-text:#a8e0d3;
+ }
+}
+.hero { background:radial-gradient(ellipse at 80% 6%,#203b66 0,transparent 61%), #0a1425; border:1px solid #314461; }
+.hero h1 { color:#f4f7fc; }
+.hero-lede,.hero .license,.hero figcaption { color:#c8d5e7; }
+.hero .primary-link { background:#f3f6fc; color:#172846; border-color:#f3f6fc; }
+.hero .secondary-link { color:#dbe7fb; border-color:#697d9d; }
+.benefit:nth-child(2) svg { color:var(--trust-text); background:var(--trust-tint); }
+.feature-panels { background:var(--surface); }
+.feature-label { border-color:var(--line); }
+.start-section { background:var(--surface); border:1px solid var(--line); }
+.trust-panel { background:linear-gradient(120deg,var(--trust-deep),var(--trust-bg)); color:var(--trust-ink); border-color:var(--trust-bg); }
+.trust-panel h2 { color:var(--trust-ink); }
+.trust-panel p { color:var(--trust-muted); }
+.trust-panel .section-label { color:var(--trust-accent); }
+.trust-panel a { background:#f5fcfc; color:#123c43; border-color:#f5fcfc; }
+.trust-panel a:hover { color:#123c43; background:#e6f5f2; }
+.trust-panel a:focus-visible { outline-color:var(--trust-accent); }
+.feature-label .choice-number { color:var(--muted); }
+.primary-link:hover { filter:none; box-shadow:0 0 0 1px var(--accent),0 5px 16px rgba(29,73,171,.11); }

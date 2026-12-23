@@ -1,7 +1,7 @@
 name: Verify static site preview
 on:
   push:
-    branches: [work/site-design-d-20261223]
+    branches: [work/site-design-e-20261223]
   workflow_dispatch:
 permissions:
   contents: read
