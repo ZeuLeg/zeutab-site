@@ -147,3 +147,27 @@ figcaption { color: var(--muted); font-size: .83rem; margin-top: .75rem; text-al
   .policy-article p, .policy-meta { color: #111; }
   .privacy-summary { background: #fff; }
 }
+
+/* Actual product screenshots: two columns on larger screens, one on mobile. */
+.visual-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.visual-feature { display: flex; flex-direction: column; }
+.guide-image { margin-top: auto; padding-top: 1rem; display: block; }
+.guide-image img { width: 100%; border: 1px solid var(--line); border-radius: 9px; }
+@media (max-width: 700px) {
+  .visual-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.faq-list { display: grid; gap: .65rem; margin-top: 1.25rem; }
+.faq-list details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.2rem; }
+.faq-list summary { cursor: pointer; font-weight: 700; }
+.faq-list summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 4px; }
+.faq-list details p { color: var(--muted); margin-top: .65rem; }
+.guide-main { max-width: 840px; padding-block: clamp(2.5rem, 6vw, 4rem); }
+.guide-article h1 { font-size: clamp(2rem, 4.5vw, 3.4rem); margin-top: 1rem; }
+.guide-article .guide-intro { font-size: 1.1rem; margin-top: 1rem; }
+.guide-article section { margin-top: 2rem; }
+.guide-article h2 { font-size: clamp(1.3rem, 2.5vw, 1.7rem); }
+.guide-article section p { margin-top: .55rem; color: var(--muted); }
+.article-figure { margin-top: 1.25rem; }
+.article-figure img { border: 1px solid var(--line); border-radius: 10px; }
+kbd { font-family: inherit; font-weight: 650; padding: .1em .3em; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+@media (max-width: 480px) { .site-nav { order: 3; width: 100%; flex-wrap: wrap; } }

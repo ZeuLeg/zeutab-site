@@ -8,6 +8,8 @@ Static, dependency-free website and privacy policy for ZeuTab, hosted with GitHu
 | `/privacy/` | English privacy policy (Chrome Web Store URL; keep stable) |
 | `/tr/` | Turkish |
 | `/tr/privacy/` | Turkish privacy policy |
+| `/guide/` | English usage guide |
+| `/tr/guide/` | Turkish usage guide |
 
 Each page has a canonical URL, reciprocal language alternatives, and a plain HTML language switch. Keep both policy translations aligned whenever data practices change. The policy covers the [public ZeuTab extension](https://chromewebstore.google.com/detail/zeutab/ledajppmmfoidadoeiemakaahiecabdc) (1.2.0 and later), distinct from earlier private test versions. The static source does not insert scripts, cookies, analytics, remote fonts or remotely loaded assets. The deployed website is delivered through Cloudflare with Web Analytics and email-address protection, independently of the extension. Both privacy-policy locales describe these website features. Keep the source free of any manually inserted duplicate analytics beacon.
 
@@ -20,9 +22,9 @@ python3 scripts/check_site.py
 python3 -m http.server 8000
 ```
 
-Visit http://localhost:8000/ and check the four routes, both color schemes, and narrow/mobile viewports.
+Visit http://localhost:8000/ and check all six routes, both color schemes, and narrow/mobile viewports.
 
-When changing `styles.css`, update the `?v=` parameter in all four HTML files to the first 12 hexadecimal characters of its SHA-256 digest. The site check rejects stale versions.
+When changing `styles.css`, update the `?v=` parameter in all six HTML files to the first 12 hexadecimal characters of its SHA-256 digest. The site check rejects stale versions.
 
 ## Deploy
 

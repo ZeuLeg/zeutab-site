@@ -24,7 +24,7 @@
   <link rel="alternate" hreflang="tr" href="https://zeutab.zeuleg.dev/tr/">
   <link rel="alternate" hreflang="x-default" href="https://zeutab.zeuleg.dev/">
   <link rel="icon" type="image/png" sizes="128x128" href="/assets/icon128.png">
-  <link rel="stylesheet" href="/styles.css?v=4b0594d99a1e">
+  <link rel="stylesheet" href="/styles.css?v=cd749ba0142f">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,6 +32,7 @@
     <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="ZeuTab — Home"><img src="/assets/icon128.png" width="40" height="40" alt=""><span>ZeuTab</span></a>
       <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/guide/">Guide</a>
         <a href="/privacy/">Privacy</a>
         <a href="mailto:zeutab@zeuleg.dev">Support</a>
       </nav>
@@ -41,7 +42,7 @@
   <main id="main" class="wrap home-main">
     <section class="hero">
       <div class="hero-copy">
-        <h1>A New Tab, ready when you need it.</h1>
+        <h1>Keep Chrome’s New Tab ready at the far right.</h1>
         <p class="hero-lede">ZeuTab is a free, open-source Chrome extension. Open a site from the rightmost New Tab and ZeuTab creates a fresh one to its right. Close the active tab and ZeuTab returns you to the New Tab when Chrome allows it safely.</p>
         <div class="hero-links">
           <a class="primary-link" href="https://chromewebstore.google.com/detail/zeutab/ledajppmmfoidadoeiemakaahiecabdc?hl=en">Add to Chrome<span aria-hidden="true">↗</span></a>
@@ -56,10 +57,11 @@
     </section>
     <section class="features" aria-labelledby="features-title">
       <h2 id="features-title">How ZeuTab works</h2>
-      <div class="feature-grid">
-      <article class="feature"><h3>A ready New Tab</h3><p>Navigate from the rightmost New Tab and a replacement is created automatically.</p></article>
-      <article class="feature"><h3>History-aware</h3><p>ZeuTab protects tabs that may have navigation history, as well as pinned, grouped and Split View tabs. Extra New Tabs may remain.</p></article>
-      <article class="feature"><h3>You stay in control</h3><p>Tab management begins only after you enable ZeuTab. Turn it off at any time in its settings.</p></article>
+      <div class="feature-grid visual-grid">
+        <article class="feature visual-feature"><h3>A fresh New Tab is always ready</h3><p>Open a site from the rightmost New Tab. ZeuTab automatically prepares another to its right.</p><a class="guide-image" href="/assets/ready-new-tab-en.png"><img src="/assets/ready-new-tab-en.png" width="1280" height="800" loading="lazy" decoding="async" alt="Before: a single New Tab. After opening example.com, another New Tab appears at the far right."></a></article>
+        <article class="feature visual-feature"><h3>Back to the far right</h3><p>Drag the regular New Tab to the left; ZeuTab restores its rightmost position after the move.</p><a class="guide-image" href="/assets/restore-right-en.png"><img src="/assets/restore-right-en.png" width="1280" height="800" loading="lazy" decoding="async" alt="Before: New Tab beside two content tabs on the left. After: New Tab restored to the far right."></a></article>
+        <article class="feature visual-feature"><h3>Remove fresh duplicates safely</h3><p>When ZeuTab knows an extra New Tab is fresh, it can close it. Tabs with possible navigation history are preserved.</p><a class="guide-image" href="/assets/duplicate-cleanup-en.png"><img src="/assets/duplicate-cleanup-en.png" width="1280" height="800" loading="lazy" decoding="async" alt="Two fresh New Tabs become one; the remaining New Tab stays ready."></a></article>
+        <article class="feature visual-feature"><h3>Return to New Tab when closing</h3><p>Close the active site tab and ZeuTab returns focus to New Tab when it can do so safely. Closing a background tab does not steal focus.</p><a class="guide-image" href="/assets/focus-return-en.png"><img src="/assets/focus-return-en.png" width="1280" height="800" loading="lazy" decoding="async" alt="The active example.com tab is closed and the New Tab becomes active."></a></article>
       </div>
     </section>
     <section class="features" aria-labelledby="start-title">
@@ -76,6 +78,20 @@
         <p>The extension inspects tab URLs on your device to identify Chrome’s own New Tab pages. It does not store browsing history or send tab data anywhere. It does not work in Incognito windows.</p>
       </div>
       <a class="secondary-link" href="/privacy/">Read the privacy policy<span aria-hidden="true">→</span></a>
+    </section>
+    <section class="features" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <div class="faq-list">
+        <details><summary>Does ZeuTab replace Chrome’s New Tab page?</summary><p>No. It keeps Chrome’s own New Tab page ready at the far right. You can keep using your regular search box and shortcuts.</p></details>
+        <details><summary>Why does Chrome ask for browsing-history access?</summary><p>Chrome’s tabs permission can display a broad browsing-history warning. ZeuTab uses the current tab address locally to recognize native New Tabs; it does not save browsing history or send tab data. Read the <a href="/privacy/">privacy policy</a> for details.</p></details>
+        <details><summary>Why might more than one New Tab remain?</summary><p>ZeuTab only closes duplicates when it has evidence that they are fresh. It preserves tabs that may have back or forward history, as well as pinned, grouped and Split View tabs.</p></details>
+        <details><summary>Can I turn ZeuTab off?</summary><p>Yes. Open the ZeuTab icon from Chrome’s Extensions menu and disable it in its settings. Tab management starts only after you enable it. You can also uninstall the extension in Chrome.</p></details>
+        <details><summary>Does it work on mobile or in Incognito?</summary><p>ZeuTab is designed and tested for desktop Google Chrome 115 or later in regular windows. Incognito is not supported. Other Chromium browsers and mobile Chrome are not supported targets.</p></details>
+      </div>
+    </section>
+    <section class="privacy-callout" aria-labelledby="guide-title">
+      <div><h2 id="guide-title">Read the full guide</h2><p>Learn how to keep a New Tab ready in Chrome and what to expect when tabs move or close.</p></div>
+      <a class="secondary-link" href="/guide/">Guide<span aria-hidden="true">→</span></a>
     </section>
     <section class="privacy-callout" aria-labelledby="feedback-title">
       <div>
