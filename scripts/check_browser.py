@@ -17,11 +17,21 @@ with sync_playwright() as p:
    for route in routes:
     resp=page.goto(url+route,wait_until='load'); assert resp.status==200,(route,resp.status)
     assert page.locator('h1').count()==1
-    for img in page.locator('img').all():
+    for img in page.locator('img:visible').all():
      img.scroll_into_view_if_needed();img.evaluate('(im) => im.decode()');assert img.evaluate('(im) => im.naturalWidth > 0')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(route,width,scheme)
     if route in ('/','/tr/'):
      assert page.locator('.visual-feature').count()==4
+     for i in range(1,5):
+      page.locator(f'label[for="feature-{i}"]').click()
+      assert page.locator(f'#feature-{i}').is_checked()
+      assert page.locator('.feature-panel:visible').count()==1
+      assert page.locator(f'.panel-{i}').is_visible()
+      im=page.locator(f'.panel-{i} img'); im.scroll_into_view_if_needed(); im.evaluate('(im)=>im.decode()')
+     page.locator('label[for="feature-1"]').click()
+     page.locator('#feature-1').focus(); page.keyboard.press('ArrowRight')
+     assert page.locator('#feature-2').is_checked() and page.locator('.panel-2').is_visible()
+     page.locator('label[for="feature-1"]').click()
      faq=page.locator('details').first; faq.locator('summary').focus();page.keyboard.press('Space'); assert faq.evaluate('(el)=>el.open')
      page.keyboard.press('Space');assert not faq.evaluate('(el)=>el.open')
      target='/guide/' if route=='/' else '/tr/guide/'
@@ -33,7 +43,7 @@ with sync_playwright() as p:
      page.goto(url+route,wait_until='load')
     assert not errors, errors
     if width in (390,1440) and scheme=='light' and route in ('/','/tr/','/guide/','/tr/guide/'):
-     for img in page.locator('img').all(): img.scroll_into_view_if_needed();img.evaluate('(im) => im.decode()')
+     for img in page.locator('img:visible').all(): img.scroll_into_view_if_needed();img.evaluate('(im) => im.decode()')
      name=route.strip('/').replace('/','-') or 'en'
      page.evaluate('window.scrollTo(0,0)'); page.mouse.move(0,0)
      page.screenshot(path=str(out/f'{name}-{width}.png'),full_page=True)

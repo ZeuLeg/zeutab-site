@@ -287,3 +287,54 @@ body { line-height:1.6; }
  .trust-panel { margin-bottom:2.5rem; }
 }
 @media (max-width:600px) { .start-section .feature-grid { gap:1rem; } .start-section .feature { border-top-width:2px; } }
+
+/* Design D: one focused product showcase; native accessible feature choice, no JavaScript. */
+.screen-reader-only, .feature-choice { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); border:0; white-space:nowrap; }
+.benefits { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin:-.4rem 0 3.8rem; padding:1.15rem 0 1.8rem; border-bottom:1px solid var(--line); }
+.benefit { display:flex; align-items:flex-start; gap:.9rem; min-width:0; }
+.benefit svg { width:44px; height:44px; flex:0 0 44px; color:var(--accent); background:var(--tint); padding:10px; border-radius:10px; }
+.benefit strong { display:block; font-size:1.02rem; line-height:1.25; margin-top:.1rem; }
+.benefit p { color:var(--muted); font-size:.93rem; margin-top:.25rem; }
+.showcase { border-top:0; padding-top:0; padding-bottom:3.6rem; }
+.showcase h2 { font-size:clamp(1.9rem,3.3vw,2.9rem); }
+.showcase .section-description { max-width:65ch; }
+.showcase-control { display:grid; grid-template-columns:minmax(0,.72fr) minmax(0,1.55fr); gap:2rem; min-width:0; margin:1.7rem 0 0; padding:0; border:0; }
+.feature-choices { display:grid; align-content:start; gap:.55rem; }
+.feature-label { display:flex; align-items:center; gap:.75rem; padding:.85rem .8rem; border:1px solid var(--line); background:var(--bg); border-radius:8px; min-height:58px; cursor:pointer; color:var(--text); font-weight:650; line-height:1.3; }
+.choice-number { font-size:.85rem; font-weight:700; color:var(--muted); }
+.choice-arrow { margin-left:auto; color:var(--muted); }
+.feature-label:hover { border-color:var(--accent); }
+#feature-1:checked ~ .feature-choices label[for="feature-1"],
+#feature-2:checked ~ .feature-choices label[for="feature-2"],
+#feature-3:checked ~ .feature-choices label[for="feature-3"],
+#feature-4:checked ~ .feature-choices label[for="feature-4"] { background:var(--tint); border-color:var(--accent); color:var(--accent); }
+#feature-1:focus-visible ~ .feature-choices label[for="feature-1"],
+#feature-2:focus-visible ~ .feature-choices label[for="feature-2"],
+#feature-3:focus-visible ~ .feature-choices label[for="feature-3"],
+#feature-4:focus-visible ~ .feature-choices label[for="feature-4"] { outline:3px solid var(--focus); outline-offset:3px; }
+.feature-panels { min-width:0; border:1px solid var(--line); border-radius:14px; background:var(--surface); padding:clamp(1rem,3vw,1.6rem); }
+.feature-panels .feature-panel { display:none; }
+#feature-1:checked ~ .feature-panels .panel-1,
+#feature-2:checked ~ .feature-panels .panel-2,
+#feature-3:checked ~ .feature-panels .panel-3,
+#feature-4:checked ~ .feature-panels .panel-4 { display:flex; }
+.feature-panel h3 { font-size:clamp(1.2rem,2vw,1.5rem); }
+.feature-panel p { margin:.45rem 0 1rem; color:var(--muted); }
+.feature-panel .guide-image img { background:var(--bg); }
+.start-section { border:0; background:var(--tint); border-radius:14px; padding:clamp(1.4rem,4vw,2.6rem); margin-bottom:3rem; }
+.start-section .feature { border-color:var(--accent); }
+.trust-panel { background:linear-gradient(110deg,#153b8c,#1956c8); border-color:#153b8c; margin-bottom:3rem; }
+.trust-panel h2 { color:#fff; }
+.trust-panel p,.trust-panel .section-label { color:#e1ecff; }
+.trust-panel a { background:#fff; color:#153b8c; border-color:#fff; }
+.closing-panel { margin-bottom:2rem; padding:1.9rem 0 1.2rem; }
+@media (max-width:800px) {
+ .showcase-control { grid-template-columns:1fr; gap:1rem; }
+ .feature-choices { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .feature-label { padding:.8rem .65rem; min-height:55px; gap:.5rem; font-size:.94rem; }
+ .choice-arrow { display:none; }
+ .benefits { grid-template-columns:1fr; gap:1rem; margin-bottom:2.4rem; padding-bottom:1.4rem; }
+ .showcase { padding-bottom:2.5rem; }
+ .start-section { margin-bottom:2rem; }
+ .trust-panel { margin-bottom:2rem; }
+}
