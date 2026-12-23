@@ -3,6 +3,8 @@ from hashlib import sha256
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
+import re
+import xml.etree.ElementTree as ET
 import struct
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,6 +45,8 @@ def check_site():
     pages = {route: Page(path_for(route).read_text(encoding="utf-8"))
              for route in ROUTES}
     css_version = sha256((ROOT / "styles.css").read_bytes()).hexdigest()[:12]
+    seen_titles = set()
+    seen_descriptions = set()
     for route, (lang, en, tr) in ROUTES.items():
         page = pages[route]
         assert page.find("html")[0]["lang"] == lang, route
@@ -62,6 +66,36 @@ def check_site():
         stylesheets = [a["href"] for a in page.find("link") if a.get("rel") == "stylesheet"]
         assert stylesheets == [f"/styles.css?v={css_version}"], (route, "Stale stylesheet version")
         assert not page.find("script"), f"Unexpected script: {route}"
+        text = path_for(route).read_text(encoding="utf-8")
+        title = re.search(r"<title>(.*?)</title>", text, re.DOTALL).group(1)
+        from html import unescape
+        title = unescape(title)
+        metas = {a.get("name"): a.get("content") for a in page.find("meta") if "name" in a}
+        desc = metas["description"]
+        assert title and title not in seen_titles, route
+        assert desc and desc not in seen_descriptions, route
+        seen_titles.add(title)
+        seen_descriptions.add(desc)
+        og = {a.get("property"): a.get("content") for a in page.find("meta") if "property" in a}
+        expected_og = {
+            "og:type": "website", "og:site_name": "ZeuTab", "og:title": title,
+            "og:description": desc, "og:url": ORIGIN + route,
+            "og:locale": "en_US" if lang == "en" else "tr_TR",
+            "og:locale:alternate": "tr_TR" if lang == "en" else "en_US",
+            "og:image": ORIGIN + f"/assets/social-card-{lang}.png",
+            "og:image:type": "image/png", "og:image:width": "1200",
+            "og:image:height": "630",
+        }
+        assert all(og.get(k) == v for k, v in expected_og.items()), (route, "social metadata")
+        assert og.get("og:image:alt") and metas["twitter:card"] == "summary_large_image", route
+        if route == "/":
+            assert page.find("head")[0].get("itemtype") == "https://schema.org/WebSite", route
+            assert any(a.get("itemprop") == "name" and a.get("content") == "ZeuTab" for a in page.find("meta"))
+            assert any(a.get("itemprop") == "url" and a.get("href") == ORIGIN + "/" for a in page.find("link"))
+        else:
+            assert page.find("head")[0].get("itemtype") is None, route
+        if route in {"/", "/tr/"}:
+            assert "start-title" in page.ids, (route, "quick start")
         for tag, attrs in page.tags:
             for attr in ("href", "src"):
                 value = attrs.get(attr)
@@ -110,6 +144,16 @@ def check_site():
     assert png[:8] == b"\x89PNG\r\n\x1a\n"
     assert struct.unpack(">IIBB", png[16:26]) == (1280, 800, 8, 2)
     assert (ROOT / "CNAME").read_text().strip() == "zeutab.zeuleg.dev"
+    for lang in ("en", "tr"):
+        social = (ROOT / "assets" / f"social-card-{lang}.png").read_bytes()
+        assert social[:8] == b"\x89PNG\r\n\x1a\n"
+        assert struct.unpack(">IIBB", social[16:26]) == (1200, 630, 8, 2)
+    ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+    sitemap = ET.parse(ROOT / "sitemap.xml").getroot()
+    locs = [e.text for e in sitemap.findall(f"{ns}url/{ns}loc")]
+    assert len(locs) == len(set(locs)) == len(ROUTES)
+    assert set(locs) == {ORIGIN + route for route in ROUTES}
+    print("PASS localized social cards, site name, sitemap and quick start")
     print("PASS screenshot format and custom domain")
 
 
