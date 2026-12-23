@@ -407,7 +407,7 @@ body { line-height:1.6; }
 @media(max-width:600px) { .demo-section {padding-bottom:2.5rem} .demo-tabstrip {padding:6px 4px 0;gap:2px;min-height:50px} .demo-tab {height:44px;} .demo-tab-select {padding:0 1px 0 6px;gap:4px} .demo-tab-title {font-size:11px} .demo-tab-close {flex-basis:25px;width:25px;height:34px;margin-right:1px} .demo-add {flex-basis:28px;width:28px;margin:0 1px 5px} .demo-favicon {font-size:13px} .demo-address{gap:6px;padding:7px} .demo-address>span:first-child{font-size:16px} }
 
 @media(max-width:600px) {
- .demo-tab[data-kind="new"] { flex-basis:122px; min-width:95px; }
+ .demo-tab[data-kind="new"] { flex-basis:142px; min-width:114px; }
  .demo-tab .demo-favicon { display:none; }
  .demo-tab-select {gap:0;padding-left:7px;}
 }

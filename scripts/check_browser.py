@@ -55,6 +55,7 @@ with sync_playwright() as p:
      page.wait_for_function("document.querySelector('[data-tabs] [data-tab]:nth-last-child(2)').dataset.kind==='new'")
      assert kinds()==['site','site','new']
      assert demo.locator('[data-action]').count()==0
+     assert demo.locator('[data-kind=new] .demo-tab-title').evaluate("(el)=>el.scrollWidth <= el.clientWidth"), (route,width,scheme,"New Tab title")
      assert page.evaluate('localStorage.length === 0 && sessionStorage.length === 0')
      assert all(u.startswith(url) for u in requests), requests
      assert page.locator('.visual-feature').count()==4
@@ -86,6 +87,29 @@ with sync_playwright() as p:
      page.screenshot(path=str(out/f'{name}-{width}{suffix}.png'),full_page=True)
    context.close()
    print('PASS',width,scheme,'six routes, images, no horizontal overflow, keyboard FAQ, feature selection, locale links and interactive tab model',flush=True)
+ for route in ('/','/tr/'):
+  context=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=2)
+  page=context.new_page();page.goto(url+route,wait_until='load')
+  demo=page.locator('[data-demo]')
+  a=demo.locator('[data-kind=new] .demo-tab-select')
+  a.scroll_into_view_if_needed()
+  start=a.bounding_box(); end=demo.locator('[data-kind=site] .demo-tab-select').first.bounding_box()
+  session=context.new_cdp_session(page)
+  x=start['x']+start['width']/2; y=start['y']+start['height']/2
+  dest=end['x']+2
+  session.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x,'y':y}]})
+  for i in range(1,13):
+   session.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x+(dest-x)*i/12,'y':y}]})
+  session.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+  assert demo.locator('[data-tab]').first.get_attribute('data-kind')=='new',route
+  page.wait_for_function("document.querySelector('[data-tabs] [data-tab]:nth-last-child(2)').dataset.kind==='new'")
+  demo.locator('[data-kind=site] .demo-tab-close').nth(0).tap()
+  assert demo.locator('[data-kind=new][data-active=true]').count()==1,route
+  demo.locator('[data-add]').tap()
+  page.wait_for_function("document.querySelectorAll('[data-kind=new]').length===1")
+  assert demo.locator('[data-kind=new]').count()==1,route
+  context.close()
+  print('PASS',route,'real mobile touchscreen drag and tap',flush=True)
  browser.close()
 server.shutdown()
 print('PASS 48 viewport/color/route combinations')
