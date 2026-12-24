@@ -15,6 +15,8 @@ ROUTES = {
     "/tr/": ("tr", "/", "/tr/"),
     "/privacy/": ("en", "/privacy/", "/tr/privacy/"),
     "/tr/privacy/": ("tr", "/privacy/", "/tr/privacy/"),
+    "/guide/": ("en", "/guide/", "/tr/guide/"),
+    "/tr/guide/": ("tr", "/guide/", "/tr/guide/"),
 }
 SECTIONS = {
     "overview", "data-accessed", "consent", "session-storage", "sharing",
@@ -65,7 +67,12 @@ def check_site():
         assert switches[lang]["aria-current"] == "page", route
         stylesheets = [a["href"] for a in page.find("link") if a.get("rel") == "stylesheet"]
         assert stylesheets == [f"/styles.css?v={css_version}"], (route, "Stale stylesheet version")
-        assert not page.find("script"), f"Unexpected script: {route}"
+        if route in {"/", "/tr/"}:
+            assert page.find("script") == [{"src": "/assets/tab-demo.js", "defer": None}], route
+            assert "demo-title" in page.ids
+            assert any(a.get("role") == "status" for a in page.find("p")), route
+        else:
+            assert not page.find("script"), f"Unexpected script: {route}"
         text = path_for(route).read_text(encoding="utf-8")
         title = re.search(r"<title>(.*?)</title>", text, re.DOTALL).group(1)
         from html import unescape
@@ -96,6 +103,17 @@ def check_site():
             assert page.find("head")[0].get("itemtype") is None, route
         if route in {"/", "/tr/"}:
             assert "start-title" in page.ids, (route, "quick start")
+            assert "faq-title" in page.ids and len(page.find("details")) == 5, (route, "FAQ")
+            assert "guide-title" in page.ids
+            guide = "/guide/" if lang == "en" else "/tr/guide/"
+            assert any(a.get("href") == guide for a in page.find("a"))
+            for slug in ("ready-new-tab", "restore-right", "duplicate-cleanup", "focus-return"):
+                filename = f"/assets/{slug}-{lang}.png"
+                matches = [a for a in page.find("img") if a.get("src") == filename]
+                assert len(matches) == 1 and matches[0].get("alt") and matches[0].get("loading") == "lazy", (route, filename)
+                assert matches[0].get("width") == "1280" and matches[0].get("height") == "800"
+                data = path_for(filename).read_bytes()
+                assert data[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">IIBB", data[16:26]) == (1280, 800, 8, 2)
         for tag, attrs in page.tags:
             for attr in ("href", "src"):
                 value = attrs.get(attr)
@@ -133,9 +151,14 @@ def check_site():
                 "tr": "uzantıdan bağımsız olarak Cloudflare Web Analytics",
             }
             assert disclosure[lang] in text, route
-        else:
+        elif route in {"/", "/tr/"}:
             assert any(a.get("src") == "/assets/store-screenshot-en.png"
                        for a in page.find("img")), route
+        elif route.endswith("guide/"):
+            assert len(page.find("article")) == 1 and page.find("article")[0]["lang"] == lang
+            assert len(page.find("h2")) == 5, route
+            assert any(a.get("src") == f"/assets/ready-new-tab-{lang}.png" and a.get("alt") for a in page.find("img"))
+            assert any(a.get("href") == ("/" if lang == "en" else "/tr/") for a in page.find("a"))
         assert any(a.get("href") == f"{STORE_URL}?hl={lang}" for a in page.find("a")), route
         assert any(a.get("href") == "https://github.com/ZeuLeg/ZeuTab"
                    for a in page.find("a")), route
@@ -153,7 +176,7 @@ def check_site():
     locs = [e.text for e in sitemap.findall(f"{ns}url/{ns}loc")]
     assert len(locs) == len(set(locs)) == len(ROUTES)
     assert set(locs) == {ORIGIN + route for route in ROUTES}
-    print("PASS localized social cards, site name, sitemap and quick start")
+    print("PASS localized social cards, site name, sitemap, screenshots, FAQ, quick start and usage guides")
     print("PASS screenshot format and custom domain")
 
 

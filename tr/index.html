@@ -23,7 +23,7 @@
   <link rel="alternate" hreflang="tr" href="https://zeutab.zeuleg.dev/tr/">
   <link rel="alternate" hreflang="x-default" href="https://zeutab.zeuleg.dev/">
   <link rel="icon" type="image/png" sizes="128x128" href="/assets/icon128.png">
-  <link rel="stylesheet" href="/styles.css?v=4b0594d99a1e">
+  <link rel="stylesheet" href="/styles.css?v=01bb7c73c8c8">
 </head>
 <body>
   <a class="skip-link" href="#main">İçeriğe geç</a>
@@ -31,6 +31,7 @@
     <div class="wrap header-inner">
       <a class="brand" href="/tr/" aria-label="ZeuTab — Ana sayfa"><img src="/assets/icon128.png" width="40" height="40" alt=""><span>ZeuTab</span></a>
       <nav class="site-nav" aria-label="Ana gezinme">
+        <a href="/tr/guide/">Rehber</a>
         <a href="/tr/privacy/">Gizlilik</a>
         <a href="mailto:zeutab@zeuleg.dev">Destek</a>
       </nav>
@@ -40,48 +41,99 @@
   <main id="main" class="wrap home-main">
     <section class="hero">
       <div class="hero-copy">
-        <h1>Yeni Sekme, ihtiyaç duyduğunuzda hazır.</h1>
-        <p class="hero-lede">ZeuTab, ücretsiz ve açık kaynaklı bir Chrome eklentisidir. En sağdaki Yeni Sekme üzerinden bir site açın. ZeuTab hemen sağında yeni bir sekme hazırlar. Etkin sekmeyi kapattığınızda, güvenli olduğu sürece sizi Yeni Sekme sayfasına döndürür.</p>
+        <h1>Chrome’da Yeni Sekme en sağda hazır kalsın.</h1>
+        <p class="hero-lede">ZeuTab, Chrome’un kendi Yeni Sekme sayfasını en sağda hazır tutar. Bir site açtığınızda yenisini hazırlar; etkin sekmeyi kapattığınızda güvenliyse ona dönersiniz.</p>
         <div class="hero-links">
           <a class="primary-link" href="https://chromewebstore.google.com/detail/zeutab/ledajppmmfoidadoeiemakaahiecabdc?hl=tr">Chrome’a ekle<span aria-hidden="true">↗</span></a>
           <a class="secondary-link" href="https://github.com/ZeuLeg/ZeuTab">Kaynak kodu<span aria-hidden="true">↗</span></a>
         </div>
-        <p class="license"><a href="https://github.com/ZeuLeg/ZeuTab/blob/main/LICENSE">Açık kaynak · MIT lisansı</a></p>
+        <p class="license">Ücretsiz · <a href="https://github.com/ZeuLeg/ZeuTab/blob/main/LICENSE">Açık kaynak</a> · Yerelde çalışır</p>
       </div>
       <figure class="product-figure">
         <a href="/assets/store-screenshot-en.png"><img src="/assets/store-screenshot-en.png" width="1280" height="800" alt="Chrome sekme çubuğu: GitHub, YouTube, Wikipedia ve en sağdaki vurgulanmış Yeni Sekme."></a>
         <figcaption>ZeuTab açıkken normal bir Chrome penceresi (İngilizce arayüz).</figcaption>
       </figure>
     </section>
-    <section class="features" aria-labelledby="features-title">
-      <h2 id="features-title">ZeuTab nasıl çalışır?</h2>
-      <div class="feature-grid">
-      <article class="feature"><h3>Hazır bir Yeni Sekme</h3><p>En sağdaki Yeni Sekme üzerinden bir site açtığınızda ZeuTab onun sağına yenisini ekler.</p></article>
-      <article class="feature"><h3>Geçmişi korur</h3><p>ZeuTab gezinme geçmişi olabilecek sekmeleri korur. Sabitlenmiş, gruplanmış ve Bölünmüş Görünüm içindeki sekmeler de korunur. Bu nedenle ek Yeni Sekmeler açık kalabilir.</p></article>
-      <article class="feature"><h3>Kontrol sizde</h3><p>Sekme yönetimi yalnızca ZeuTab’ı etkinleştirdiğinizde başlar. Ayarlardan istediğiniz zaman kapatabilirsiniz.</p></article>
-      </div>
+    <section class="benefits" aria-label="ZeuTab avantajları">
+        <div class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg><div><strong>Ücretsiz ve açık kaynak</strong><p>MIT lisanslı.</p></div></div>
+        <div class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><div><strong>Cihazınızda çalışır</strong><p>Sekme verileriniz yerelde kalır.</p></div></div>
+        <div class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="6"/><circle cx="9" cy="12" r="3"/></svg><div><strong>ZeuTab hesabı gerekmez</strong><p>İstediğiniz zaman etkinleştirin veya kapatın.</p></div></div>
     </section>
-    <section class="features" aria-labelledby="start-title">
+    <section class="demo-section" aria-labelledby="demo-title">
+      <p class="section-label">KENDİNİZ DENEYİN</p>
+      <h2 id="demo-title">Farkı kendiniz görün.</h2>
+      <p class="section-description" id="demo-description">Chrome’daki gibi sekmeleri sürükleyin, seçin veya kapatın. ZeuTab kalan sekmeleri otomatik düzenler.</p>
+      <div class="demo-shell" data-demo hidden aria-describedby="demo-description">
+        <div class="demo-browser">
+          <div class="demo-tabstrip" data-tabs role="group" aria-label="Örnek sekme çubuğu"></div>
+          <div class="demo-address"><span aria-hidden="true">◎</span><span data-address></span><span class="demo-extension" aria-label="ZeuTab">Z</span></div>
+        </div>
+        <p class="demo-status" data-status role="status" aria-live="polite" aria-atomic="true">Sekmeleri doğrudan deneyin.</p>
+      </div>
+      <p class="demo-disclaimer">Yalnızca simülasyon. Gerçek tarayıcı sekmelerinizi etkilemez.</p>
+      <noscript><p class="section-description">Etkileşimli örnek için JavaScript gerekir. Aşağıdaki dört görsel örneği yine inceleyebilirsiniz.</p></noscript>
+    </section>
+    <section class="features showcase" aria-labelledby="features-title">
+      <p class="section-label">ZEUTAB NASIL ÇALIŞIR?</p>
+      <h2 id="features-title">Yeni bir işe hazır olun.</h2>
+      <p class="section-description">Bir özellik seçin ve ZeuTab’ın nasıl çalıştığını gerçek Chrome görüntüleriyle görün.</p>
+      <fieldset class="showcase-control">
+        <legend class="screen-reader-only">Bir özellik seçin</legend>
+          <input class="feature-choice" type="radio" name="feature" id="feature-1" checked>
+          <input class="feature-choice" type="radio" name="feature" id="feature-2">
+          <input class="feature-choice" type="radio" name="feature" id="feature-3">
+          <input class="feature-choice" type="radio" name="feature" id="feature-4">
+        <div class="feature-choices">
+            <label for="feature-1" class="feature-label"><span class="choice-number">01</span><span>Bir site açın</span><span class="choice-arrow" aria-hidden="true">→</span></label>
+            <label for="feature-2" class="feature-label"><span class="choice-number">02</span><span>Konumu geri getir</span><span class="choice-arrow" aria-hidden="true">→</span></label>
+            <label for="feature-3" class="feature-label"><span class="choice-number">03</span><span>Boş sekmeleri ayıkla</span><span class="choice-arrow" aria-hidden="true">→</span></label>
+            <label for="feature-4" class="feature-label"><span class="choice-number">04</span><span>Odağı geri getir</span><span class="choice-arrow" aria-hidden="true">→</span></label>
+        </div>
+        <div class="feature-panels">
+            <article class="feature visual-feature feature-panel panel-1"><h3>Her zaman hazır</h3><p>En sağdaki Yeni Sekme’den bir site açın. ZeuTab hemen sağına yeni bir sekme hazırlar.</p><a class="guide-image" href="/assets/ready-new-tab-tr.png"><img src="/assets/ready-new-tab-tr.png" width="1280" height="800" loading="lazy" decoding="async" alt="Önce tek Yeni Sekme; example.com açıldıktan sonra en sağda bir Yeni Sekme daha belirir."></a></article>
+            <article class="feature visual-feature feature-panel panel-2"><h3>Doğru konumda</h3><p>Normal Yeni Sekme’yi sola sürükleyin. Taşıma bitince ZeuTab onu en sağa geri getirir.</p><a class="guide-image" href="/assets/restore-right-tr.png"><img src="/assets/restore-right-tr.png" width="1280" height="800" loading="lazy" decoding="async" alt="Önce Yeni Sekme solda; sonra diğer iki sekmenin en sağına geri döner."></a></article>
+            <article class="feature visual-feature feature-panel panel-3"><h3>Daha az boş sekme</h3><p>ZeuTab yeni açıldığını doğrulayabildiği fazladan Yeni Sekmeleri kapatabilir. Geçmişi olabilecek sekmeleri korur.</p><a class="guide-image" href="/assets/duplicate-cleanup-tr.png"><img src="/assets/duplicate-cleanup-tr.png" width="1280" height="800" loading="lazy" decoding="async" alt="İki yeni açılmış Yeni Sekme yerine bir tane kalır."></a></article>
+            <article class="feature visual-feature feature-panel panel-4"><h3>Odak sizde</h3><p>Etkin site sekmesini kapattığınızda, güvenli olduğu sürece odak Yeni Sekme’ye döner. Arka plan sekmelerini kapatmak odağı değiştirmez.</p><a class="guide-image" href="/assets/focus-return-tr.png"><img src="/assets/focus-return-tr.png" width="1280" height="800" loading="lazy" decoding="async" alt="Etkin example.com sekmesi kapanır ve Yeni Sekme etkin olur."></a></article>
+        </div>
+      </fieldset>
+    </section>
+    <section class="features start-section" aria-labelledby="start-title">
       <h2 id="start-title">Nasıl başlanır?</h2>
+      <p class="section-description">Üç basit adım. ZeuTab hesabı gerekmez.</p>
       <div class="feature-grid">
         <article class="feature"><h3>1. Chrome’a ekleyin</h3><p>ZeuTab’ı <a href="https://chromewebstore.google.com/detail/zeutab/ledajppmmfoidadoeiemakaahiecabdc?hl=tr">Chrome Web Mağazası</a> üzerinden yükleyin.</p></article>
         <article class="feature"><h3>2. ZeuTab’ı etkinleştirin</h3><p>Ayar ekranını okuyup ZeuTab’ı etkinleştirin. Chrome’un Uzantılar menüsündeki ZeuTab simgesine tıklayarak ayarları tekrar açabilirsiniz.</p></article>
         <article class="feature"><h3>3. Hazır Yeni Sekme’yi kullanın</h3><p>En sağdaki Yeni Sekme’den bir site açın. Yenisi otomatik hazırlanır; etkin sekmeyi kapatınca, güvenli olduğu sürece ona dönersiniz.</p></article>
       </div>
     </section>
-    <section class="privacy-callout" aria-labelledby="local-title">
+    <section class="privacy-callout trust-panel" aria-labelledby="local-title">
       <div>
+        <p class="section-label">TARAYICINIZ. VERİLERİNİZ.</p>
         <h2 id="local-title">Sekme verileriniz cihazınızda kalır.</h2>
         <p>Uzantı, Chrome’un kendi Yeni Sekme sayfalarını belirlemek için sekme adreslerini yalnızca cihazınızda inceler. Tarama geçmişini saklamaz, sekme verilerini dışarı göndermez ve gizli modda çalışmaz.</p>
       </div>
       <a class="secondary-link" href="/tr/privacy/">Gizlilik politikasını oku<span aria-hidden="true">→</span></a>
     </section>
-    <section class="privacy-callout" aria-labelledby="feedback-title">
-      <div>
-        <h2 id="feedback-title">ZeuTab sekmelerinizi beklediğiniz gibi yönetti mi?</h2>
-        <p>Ne yaptığınızı ve hangi sekmenin etkin olmasını beklediğinizi anlatın. GitHub bildirimleri herkese açıktır. Özel site adreslerini ve kişisel bilgilerinizi paylaşmayın. GitHub hesabınız yoksa <a href="mailto:zeutab@zeuleg.dev">e-posta gönderebilirsiniz</a>.</p>
+    <section class="features faq-section" aria-labelledby="faq-title">
+      <div class="faq-intro"><h2 id="faq-title">Sık sorulan sorular</h2><p class="section-description">Yüklemeden önce merak edebilecekleriniz.</p></div>
+      <div class="faq-list">
+        <details><summary>ZeuTab, Chrome’un Yeni Sekme sayfasını değiştirir mi?</summary><p>Hayır. Chrome’un kendi Yeni Sekme sayfasını en sağda hazır tutar. Arama kutusunu ve kısayollarınızı eskisi gibi kullanabilirsiniz.</p></details>
+        <details><summary>Chrome neden tarama geçmişi izni istiyor?</summary><p>Chrome’un sekme izni geniş kapsamlı bir tarama geçmişi uyarısı gösterebilir. ZeuTab, Yeni Sekmeleri tanımak için açık sekmelerin adresini yerelde inceler; tarama geçmişini saklamaz ve sekme verilerini göndermez. Ayrıntılar için <a href="/tr/privacy/">gizlilik politikasına</a> bakabilirsiniz.</p></details>
+        <details><summary>Neden bazen birden fazla Yeni Sekme kalıyor?</summary><p>ZeuTab yalnızca yeni açıldığını doğrulayabildiği fazladan Yeni Sekmeleri kapatır. Geri veya ileri gezinme geçmişi olabilecek, sabitlenmiş, gruplanmış ve Bölünmüş Görünüm içindeki sekmeleri korur.</p></details>
+        <details><summary>ZeuTab’ı kapatabilir miyim?</summary><p>Evet. Chrome’un Uzantılar menüsünden ZeuTab simgesine tıklayın ve ayarlarından devre dışı bırakın. Sekme yönetimi yalnızca siz etkinleştirdiğinizde başlar. İsterseniz uzantıyı Chrome’dan kaldırabilirsiniz.</p></details>
+        <details><summary>Mobilde veya gizli modda çalışır mı?</summary><p>ZeuTab, masaüstü Google Chrome 115 ve sonraki sürümlerin normal pencerelerinde çalışmak üzere tasarlanmış ve test edilmiştir. Gizli modu desteklemez. Diğer Chromium tarayıcılar ve mobil Chrome desteklenen hedefler değildir.</p></details>
       </div>
-      <a class="secondary-link" href="https://github.com/ZeuLeg/ZeuTab/issues/new/choose">Geri bildirim gönder<span aria-hidden="true">↗</span></a>
+    </section>
+    <section class="closing-panel" aria-labelledby="guide-title">
+      <div class="closing-main">
+        <h2 id="guide-title">Yeni bir başlangıca hazır mısınız?</h2>
+        <p>ZeuTab’ı masaüstü Chrome’da ücretsiz deneyin.</p>
+        <div class="hero-links"><a class="primary-link" href="https://chromewebstore.google.com/detail/zeutab/ledajppmmfoidadoeiemakaahiecabdc?hl=tr">Chrome’a ekle<span aria-hidden="true">↗</span></a><a class="secondary-link" href="/tr/guide/">Kullanım rehberini oku<span aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="closing-support" aria-labelledby="feedback-title">
+        <h3 id="feedback-title">Sorunuz veya geri bildiriminiz mi var?</h3><p>GitHub bildirimleri herkese açıktır. Ne olduğunu anlatın; özel site adreslerini ve kişisel bilgileri paylaşmayın.</p>
+        <p class="support-links"><a href="mailto:zeutab@zeuleg.dev">E-posta gönder</a><a href="https://github.com/ZeuLeg/ZeuTab/issues/new/choose">GitHub’da bildir</a></p>
+      </div>
     </section>
   </main>
   <footer class="site-footer">
@@ -94,5 +146,6 @@
       </nav>
     </div>
   </footer>
+  <script src="/assets/tab-demo.js" defer></script>
 </body>
 </html>

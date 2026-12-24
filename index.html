@@ -24,7 +24,7 @@
   <link rel="alternate" hreflang="tr" href="https://zeutab.zeuleg.dev/tr/">
   <link rel="alternate" hreflang="x-default" href="https://zeutab.zeuleg.dev/">
   <link rel="icon" type="image/png" sizes="128x128" href="/assets/icon128.png">
-  <link rel="stylesheet" href="/styles.css?v=4b0594d99a1e">
+  <link rel="stylesheet" href="/styles.css?v=01bb7c73c8c8">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,6 +32,7 @@
     <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="ZeuTab — Home"><img src="/assets/icon128.png" width="40" height="40" alt=""><span>ZeuTab</span></a>
       <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/guide/">Guide</a>
         <a href="/privacy/">Privacy</a>
         <a href="mailto:zeutab@zeuleg.dev">Support</a>
       </nav>
@@ -41,28 +42,63 @@
   <main id="main" class="wrap home-main">
     <section class="hero">
       <div class="hero-copy">
-        <h1>A New Tab, ready when you need it.</h1>
-        <p class="hero-lede">ZeuTab is a free, open-source Chrome extension. Open a site from the rightmost New Tab and ZeuTab creates a fresh one to its right. Close the active tab and ZeuTab returns you to the New Tab when Chrome allows it safely.</p>
+        <h1>Keep Chrome’s New Tab ready at the far right.</h1>
+        <p class="hero-lede">ZeuTab keeps Chrome’s own New Tab page ready at the far right. Open a site and it prepares another; close the active tab and return to it when safe.</p>
         <div class="hero-links">
           <a class="primary-link" href="https://chromewebstore.google.com/detail/zeutab/ledajppmmfoidadoeiemakaahiecabdc?hl=en">Add to Chrome<span aria-hidden="true">↗</span></a>
           <a class="secondary-link" href="https://github.com/ZeuLeg/ZeuTab">Source code<span aria-hidden="true">↗</span></a>
         </div>
-        <p class="license"><a href="https://github.com/ZeuLeg/ZeuTab/blob/main/LICENSE">Open source · MIT license</a></p>
+        <p class="license">Free · <a href="https://github.com/ZeuLeg/ZeuTab/blob/main/LICENSE">Open source</a> · Runs locally</p>
       </div>
       <figure class="product-figure">
         <a href="/assets/store-screenshot-en.png"><img src="/assets/store-screenshot-en.png" width="1280" height="800" alt="Chrome tab strip with GitHub, YouTube, Wikipedia, and a highlighted New Tab on the far right."></a>
         <figcaption>ZeuTab in a regular Chrome window.</figcaption>
       </figure>
     </section>
-    <section class="features" aria-labelledby="features-title">
-      <h2 id="features-title">How ZeuTab works</h2>
-      <div class="feature-grid">
-      <article class="feature"><h3>A ready New Tab</h3><p>Navigate from the rightmost New Tab and a replacement is created automatically.</p></article>
-      <article class="feature"><h3>History-aware</h3><p>ZeuTab protects tabs that may have navigation history, as well as pinned, grouped and Split View tabs. Extra New Tabs may remain.</p></article>
-      <article class="feature"><h3>You stay in control</h3><p>Tab management begins only after you enable ZeuTab. Turn it off at any time in its settings.</p></article>
-      </div>
+    <section class="benefits" aria-label="ZeuTab benefits">
+        <div class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg><div><strong>Free and open source</strong><p>MIT licensed.</p></div></div>
+        <div class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><div><strong>Runs locally</strong><p>Tab data stays on your device.</p></div></div>
+        <div class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="6"/><circle cx="9" cy="12" r="3"/></svg><div><strong>No ZeuTab account</strong><p>Enable and disable any time.</p></div></div>
     </section>
-    <section class="features" aria-labelledby="start-title">
+    <section class="demo-section" aria-labelledby="demo-title">
+      <p class="section-label">TRY IT</p>
+      <h2 id="demo-title">See the difference for yourself.</h2>
+      <p class="section-description" id="demo-description">Drag, select or close the tabs just like in Chrome. ZeuTab automatically keeps them organized.</p>
+      <div class="demo-shell" data-demo hidden aria-describedby="demo-description">
+        <div class="demo-browser">
+          <div class="demo-tabstrip" data-tabs role="group" aria-label="Example tab strip"></div>
+          <div class="demo-address"><span aria-hidden="true">◎</span><span data-address></span><span class="demo-extension" aria-label="ZeuTab">Z</span></div>
+        </div>
+        <p class="demo-status" data-status role="status" aria-live="polite" aria-atomic="true">Interact with the tabs directly.</p>
+      </div>
+      <p class="demo-disclaimer">Simulation only. Your actual browser tabs are not affected.</p>
+      <noscript><p class="section-description">The interactive example needs JavaScript. You can still view the four illustrated behaviors below.</p></noscript>
+    </section>
+    <section class="features showcase" aria-labelledby="features-title">
+      <p class="section-label">THE PRODUCT</p>
+      <h2 id="features-title">Make your next tab effortless.</h2>
+      <p class="section-description">Choose a behavior to see how ZeuTab keeps your browser ready.</p>
+      <fieldset class="showcase-control">
+        <legend class="screen-reader-only">Choose a feature</legend>
+          <input class="feature-choice" type="radio" name="feature" id="feature-1" checked>
+          <input class="feature-choice" type="radio" name="feature" id="feature-2">
+          <input class="feature-choice" type="radio" name="feature" id="feature-3">
+          <input class="feature-choice" type="radio" name="feature" id="feature-4">
+        <div class="feature-choices">
+            <label for="feature-1" class="feature-label"><span class="choice-number">01</span><span>Open a site</span><span class="choice-arrow" aria-hidden="true">→</span></label>
+            <label for="feature-2" class="feature-label"><span class="choice-number">02</span><span>Restore position</span><span class="choice-arrow" aria-hidden="true">→</span></label>
+            <label for="feature-3" class="feature-label"><span class="choice-number">03</span><span>Clean duplicates</span><span class="choice-arrow" aria-hidden="true">→</span></label>
+            <label for="feature-4" class="feature-label"><span class="choice-number">04</span><span>Return focus</span><span class="choice-arrow" aria-hidden="true">→</span></label>
+        </div>
+        <div class="feature-panels">
+            <article class="feature visual-feature feature-panel panel-1"><h3>Always ready</h3><p>Open a site from the rightmost New Tab. ZeuTab automatically prepares another to its right.</p><a class="guide-image" href="/assets/ready-new-tab-en.png"><img src="/assets/ready-new-tab-en.png" width="1280" height="800" loading="lazy" decoding="async" alt="Before: a single New Tab. After opening example.com, another New Tab appears at the far right."></a></article>
+            <article class="feature visual-feature feature-panel panel-2"><h3>Right where it belongs</h3><p>Drag the regular New Tab to the left; ZeuTab restores its rightmost position after the move.</p><a class="guide-image" href="/assets/restore-right-en.png"><img src="/assets/restore-right-en.png" width="1280" height="800" loading="lazy" decoding="async" alt="Before: New Tab beside two content tabs on the left. After: New Tab restored to the far right."></a></article>
+            <article class="feature visual-feature feature-panel panel-3"><h3>Less clutter</h3><p>When ZeuTab knows an extra New Tab is fresh, it can close it. Tabs with possible navigation history are preserved.</p><a class="guide-image" href="/assets/duplicate-cleanup-en.png"><img src="/assets/duplicate-cleanup-en.png" width="1280" height="800" loading="lazy" decoding="async" alt="Two fresh New Tabs become one; the remaining New Tab stays ready."></a></article>
+            <article class="feature visual-feature feature-panel panel-4"><h3>Focus that follows you</h3><p>Close the active site tab and ZeuTab returns focus to New Tab when it can do so safely. Closing a background tab does not steal focus.</p><a class="guide-image" href="/assets/focus-return-en.png"><img src="/assets/focus-return-en.png" width="1280" height="800" loading="lazy" decoding="async" alt="The active example.com tab is closed and the New Tab becomes active."></a></article>
+        </div>
+      </fieldset>
+    </section>
+    <section class="features start-section" aria-labelledby="start-title">
       <h2 id="start-title">How to get started</h2>
       <div class="feature-grid">
         <article class="feature"><h3>1. Add to Chrome</h3><p>Install ZeuTab from the <a href="https://chromewebstore.google.com/detail/zeutab/ledajppmmfoidadoeiemakaahiecabdc?hl=en">Chrome Web Store</a>.</p></article>
@@ -70,19 +106,34 @@
         <article class="feature"><h3>3. Use your ready New Tab</h3><p>Open a site from the rightmost New Tab. A new one is prepared automatically; when you close the active tab, ZeuTab returns to it when safe.</p></article>
       </div>
     </section>
-    <section class="privacy-callout" aria-labelledby="local-title">
+    <section class="privacy-callout trust-panel" aria-labelledby="local-title">
       <div>
+        <p class="section-label">YOUR BROWSER. YOUR DATA.</p>
         <h2 id="local-title">Your tab data stays on your device.</h2>
         <p>The extension inspects tab URLs on your device to identify Chrome’s own New Tab pages. It does not store browsing history or send tab data anywhere. It does not work in Incognito windows.</p>
       </div>
       <a class="secondary-link" href="/privacy/">Read the privacy policy<span aria-hidden="true">→</span></a>
     </section>
-    <section class="privacy-callout" aria-labelledby="feedback-title">
-      <div>
-        <h2 id="feedback-title">Did ZeuTab behave as you expected?</h2>
-        <p>Tell us what you did and which tab you expected to see. GitHub reports are public, so leave out private URLs and personal details. You can also <a href="mailto:zeutab@zeuleg.dev">email us</a> without a GitHub account.</p>
+    <section class="features faq-section" aria-labelledby="faq-title">
+      <div class="faq-intro"><h2 id="faq-title">Frequently asked questions</h2><p class="section-description">What to know before you install.</p></div>
+      <div class="faq-list">
+        <details><summary>Does ZeuTab replace Chrome’s New Tab page?</summary><p>No. It keeps Chrome’s own New Tab page ready at the far right. You can keep using your regular search box and shortcuts.</p></details>
+        <details><summary>Why does Chrome ask for browsing-history access?</summary><p>Chrome’s tabs permission can display a broad browsing-history warning. ZeuTab uses the current tab address locally to recognize native New Tabs; it does not save browsing history or send tab data. Read the <a href="/privacy/">privacy policy</a> for details.</p></details>
+        <details><summary>Why might more than one New Tab remain?</summary><p>ZeuTab only closes duplicates when it has evidence that they are fresh. It preserves tabs that may have back or forward history, as well as pinned, grouped and Split View tabs.</p></details>
+        <details><summary>Can I turn ZeuTab off?</summary><p>Yes. Open the ZeuTab icon from Chrome’s Extensions menu and disable it in its settings. Tab management starts only after you enable it. You can also uninstall the extension in Chrome.</p></details>
+        <details><summary>Does it work on mobile or in Incognito?</summary><p>ZeuTab is designed and tested for desktop Google Chrome 115 or later in regular windows. Incognito is not supported. Other Chromium browsers and mobile Chrome are not supported targets.</p></details>
       </div>
-      <a class="secondary-link" href="https://github.com/ZeuLeg/ZeuTab/issues/new/choose">Give feedback<span aria-hidden="true">↗</span></a>
+    </section>
+    <section class="closing-panel" aria-labelledby="guide-title">
+      <div class="closing-main">
+        <h2 id="guide-title">Ready for a fresh start?</h2>
+        <p>Try ZeuTab free in desktop Chrome.</p>
+        <div class="hero-links"><a class="primary-link" href="https://chromewebstore.google.com/detail/zeutab/ledajppmmfoidadoeiemakaahiecabdc?hl=en">Add to Chrome<span aria-hidden="true">↗</span></a><a class="secondary-link" href="/guide/">Read the usage guide<span aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="closing-support" aria-labelledby="feedback-title">
+        <h3 id="feedback-title">Questions or feedback?</h3><p>GitHub issues are public. Tell us what happened without private URLs or personal details.</p>
+        <p class="support-links"><a href="mailto:zeutab@zeuleg.dev">Email support</a><a href="https://github.com/ZeuLeg/ZeuTab/issues/new/choose">Report an issue</a></p>
+      </div>
     </section>
   </main>
   <footer class="site-footer">
@@ -95,5 +146,6 @@
       </nav>
     </div>
   </footer>
+  <script src="/assets/tab-demo.js" defer></script>
 </body>
 </html>
