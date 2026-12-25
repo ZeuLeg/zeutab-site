@@ -71,6 +71,9 @@ def check_site():
             assert page.find("script") == [{"src": "/assets/tab-demo.js", "defer": None}], route
             assert "demo-title" in page.ids
             assert any(a.get("role") == "status" for a in page.find("p")), route
+            open_example = [a for a in page.find("button") if "data-open-example" in a]
+            assert len(open_example) == 1 and open_example[0].get("type") == "button", (route, "Missing simulated address control")
+            assert "hidden" in open_example[0] and open_example[0].get("aria-label"), route
         else:
             assert not page.find("script"), f"Unexpected script: {route}"
         text = path_for(route).read_text(encoding="utf-8")
@@ -152,8 +155,12 @@ def check_site():
             }
             assert disclosure[lang] in text, route
         elif route in {"/", "/tr/"}:
-            assert any(a.get("src") == "/assets/store-screenshot-en.png"
-                       for a in page.find("img")), route
+            hero = f"/assets/store-screenshot-{lang}.png"
+            matches = [a for a in page.find("img") if a.get("src") == hero]
+            assert len(matches) == 1 and matches[0].get("alt"), (route, hero)
+            assert matches[0].get("width") == "1280" and matches[0].get("height") == "800"
+            data = path_for(hero).read_bytes()
+            assert data[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">IIBB", data[16:26]) == (1280, 800, 8, 2)
         elif route.endswith("guide/"):
             assert len(page.find("article")) == 1 and page.find("article")[0]["lang"] == lang
             assert len(page.find("h2")) == 5, route

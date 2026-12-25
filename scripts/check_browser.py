@@ -1,4 +1,5 @@
 from pathlib import Path
+import os
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from threading import Thread
 from playwright.sync_api import sync_playwright
@@ -9,7 +10,7 @@ url=f'http://127.0.0.1:{server.server_port}'
 routes=['/','/tr/','/privacy/','/tr/privacy/','/guide/','/tr/guide/']
 out=Path('browser-preview');out.mkdir(exist_ok=True)
 with sync_playwright() as p:
- browser=p.chromium.launch()
+ browser=p.chromium.launch(executable_path=os.environ.get("ZEUTAB_BROWSER_EXECUTABLE"))
  for width,height in ((320,720),(390,844),(768,1024),(1440,900)):
   for scheme in ('light','dark'):
    context=browser.new_context(viewport={'width':width,'height':height},color_scheme=scheme)
@@ -31,6 +32,37 @@ with sync_playwright() as p:
       page.mouse.move(a['x']+a['width']/2,a['y']+a['height']/2)
       page.mouse.down();page.mouse.move(b['x']+1,b['y']+b['height']/2,steps=12);page.mouse.up()
      assert kinds()==['site','site','new'] and focused()=='site'
+     # Opening a known sample site converts the active New Tab in place and
+     # creates a genuinely different rightmost New Tab in the model.
+     control=demo.locator('[data-open-example]')
+     assert not control.is_visible()
+     original_ids=demo.locator('[data-tab]').evaluate_all("(els)=>els.map(e=>e.dataset.tab)")
+     demo.locator('[data-kind=new] .demo-tab-select').click()
+     assert control.is_visible() and focused()=='new'
+     before_requests=len(requests)
+     control.focus(); page.keyboard.press('Enter')
+     assert kinds()==['site','site','site','new'] and focused()=='site'
+     assert active_id()==original_ids[-1]
+     assert demo.locator('[data-tab]').evaluate_all("(els)=>els.map(e=>e.dataset.tab)")[:3]==original_ids
+     assert demo.locator('[data-tab]').last.get_attribute('data-tab')!=original_ids[-1]
+     assert demo.locator('[data-address]').inner_text()=='https://example.org'
+     assert not control.is_visible()
+     assert page.url==url+route and len(requests)==before_requests
+     assert demo.locator('[data-kind=new]').evaluate("el => { const r=el.getBoundingClientRect(), s=el.parentElement.getBoundingClientRect(); return r.left >= s.left - 1 && r.right <= s.right + 1; }")
+     assert demo.locator('[data-tab][data-active=true] .demo-tab-select').evaluate("(el)=>el===document.activeElement")
+     # Repeat via mouse to ensure every navigation leaves one rightmost anchor,
+     # including on a small tab strip where earlier tabs may need scrolling.
+     for _ in range(3):
+      demo.locator('[data-kind=new] .demo-tab-select').click()
+      assert control.is_visible()
+      selected=active_id()
+      control.click()
+      assert focused()=='site' and active_id()==selected
+      assert kinds()[-1]=='new' and kinds().count('new')==1
+      assert demo.locator('[data-kind=new]').evaluate("el => { const r=el.getBoundingClientRect(), s=el.parentElement.getBoundingClientRect(); return r.left >= s.left - 1 && r.right <= s.right + 1; }")
+     assert page.url==url+route and len(requests)==before_requests
+     assert page.evaluate('localStorage.length === 0 && sessionStorage.length === 0')
+     page.reload(wait_until='load')
      assert demo.locator('[data-tab][data-kind=new]').evaluate("el => { const r=el.getBoundingClientRect(), s=el.parentElement.getBoundingClientRect(); return r.left >= s.left - 1 && r.right <= s.right + 1; }")
      drag_tab(demo.locator('[data-kind=new] .demo-tab-select'),demo.locator('[data-kind=site] .demo-tab-select').first)
      assert kinds()[0]=='new', kinds()
@@ -108,6 +140,12 @@ with sync_playwright() as p:
   demo.locator('[data-add]').tap()
   page.wait_for_function("document.querySelectorAll('[data-kind=new]').length===1")
   assert demo.locator('[data-kind=new]').count()==1,route
+  # Touchscreen sequence also opens the selected New Tab without leaving the demo.
+  active=demo.locator('[data-kind=new][data-active=true]').get_attribute('data-tab')
+  demo.locator('[data-open-example]').tap()
+  assert demo.locator('[data-kind=site][data-active=true]').get_attribute('data-tab')==active
+  assert demo.locator('[data-address]').inner_text()=='https://example.org'
+  assert demo.locator('[data-kind=new]').count()==1 and page.url==url+route
   context.close()
   print('PASS',route,'real mobile touchscreen drag and tap',flush=True)
  browser.close()
