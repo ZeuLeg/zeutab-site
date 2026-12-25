@@ -5,7 +5,8 @@
   const tr = document.documentElement.lang === 'tr';
   const t = tr ? {
     fresh: 'Yeni Sekme', close: 'Kapat', add: 'Yeni sekme aç',
-    hint: 'Sekmeleri sürükleyin veya × ile kapatın.',
+    hint: 'Yeni Sekme’yi seçin, sürükleyin veya × ile kapatın.',
+    navigated: 'Örnek site açıldı. Sağda yeni bir Yeni Sekme hazırlandı.',
     ready: 'ZeuTab yeni sekmeyi en sağda hazır tutuyor.',
     returned: 'Yeni Sekme kendiliğinden en sağa döndü.',
     duplicate: 'İki yeni sekme otomatik olarak teke indi.',
@@ -17,7 +18,8 @@
     last: 'Bu örnekte son sekme pencereyi kapatmaz.'
   } : {
     fresh: 'New Tab', close: 'Close', add: 'Open new tab',
-    hint: 'Drag the tabs or close them with ×.',
+    hint: 'Select New Tab, drag the tabs or close them with ×.',
+    navigated: 'Example site opened. Another New Tab is ready on the right.',
     ready: 'ZeuTab keeps a New Tab ready at the far right.',
     returned: 'New Tab returned to the far right automatically.',
     duplicate: 'Two fresh New Tabs automatically became one.',
@@ -31,6 +33,7 @@
   const strip = root.querySelector('[data-tabs]');
   const status = root.querySelector('[data-status]');
   const address = root.querySelector('[data-address]');
+  const example = root.querySelector('[data-open-example]');
   let next = 0, pending, drag;
   const fresh = () => ({id: ++next, kind: 'new', title: t.fresh, icon: '＋', url: 'chrome://newtab'});
   const site = (title, icon) => ({id: ++next, kind: 'site', title, icon, url: 'https://' + title});
@@ -112,9 +115,25 @@
       }
     }
     address.textContent = currentTab()?.url || '';
+    const newTabSelected = currentTab()?.kind === 'new';
+    address.hidden = newTabSelected;
+    example.hidden = !newTabSelected;
     status.textContent = message;
     if (focus != null) strip.querySelector('[data-tab="' + focus + '"] .demo-tab-select')?.focus({preventScroll:true});
   }
+  function openExample() {
+    flush();
+    const tab = currentTab();
+    if (tab?.kind !== 'new') return;
+    const before = positions();
+    // Simulate navigating this tab, never navigate the actual page or fetch
+    // content. Preserve its identity and focus while preparing a new anchor.
+    Object.assign(tab, {kind: 'site', title: 'example.org', icon: '◉', url: 'https://example.org'});
+    tabs.push(fresh());
+    render(t.navigated, before, current);
+    strip.scrollLeft = strip.scrollWidth;
+  }
+  example.addEventListener('click', openExample);
   function closeTab(id, keyboard = false) {
     flush();
     const old = tabs.find(x => x.id === id);

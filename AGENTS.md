@@ -1,0 +1,8 @@
+# ZeuTab website contribution guide
+
+- Keep the site static, dependency-free, bilingual (English and Turkish) and accessible. Preserve the approved responsive layout and native Chrome examples; don't replace them with generic illustrations or redesign unrelated sections.
+- Keep the simulated tab demo in memory. No actual page navigation, browser tab access, storage, network requests, tracking or arbitrary URL handling. Preserve direct manipulation, keyboard and touch support, reduced motion, a single rightmost ready New Tab and safe focus when closing tabs.
+- Keep `/privacy/` stable for the store and keep both policy translations aligned. Distinguish website Cloudflare services from extension data practices. Don't manually insert duplicate analytics or change CNAME, deployment configuration or consent/privacy behavior as a side effect of a site edit.
+- Keep canonical/hreflang, sitemap, locale switches and real product screenshots consistent. Update the CSS SHA-256 cache-busting token in all six pages whenever CSS changes.
+- Prefer existing scripts and styles; don't add packages, build systems or abstraction without a demonstrated need. Run `python3 scripts/check_site.py` for every change and `python3 scripts/check_browser.py` for layout or demo changes (install isolated Playwright Chromium if needed). For visual-only refactors run `python3 scripts/capture_visuals.py --root <worktree> --output <captures>` for each checkpoint and use `--compare <before-captures>` with the same browser/environment. Inspect any differences.
+- Work in a review branch; publishing is a separate decision. Do not push to `main` or change the Chrome Web Store without explicit approval.
