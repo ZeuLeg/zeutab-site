@@ -1,0 +1,89 @@
+name: One-time ZeuTab visual proof
+on:
+  push:
+    branches: ['work/site-visual-proof*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  css-equivalence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: browser-actions/setup-chrome@48ad923757ca74d66703209fe939badbdf80f2f4 # v2
+        id: chrome
+        with:
+          chrome-version: '159.0.8154.112'
+      - name: Install isolated browser test harness
+        run: python3 -m pip install --break-system-packages playwright==1.56.0
+      - name: Compare base site with CSS-only checkpoint
+        env:
+          ZEUTAB_BROWSER_EXECUTABLE: ${{ steps.chrome.outputs.chrome-path }}
+        run: |
+          set -euo pipefail
+          base=7cddf78819f0ce9986dfff0e5c9045c3d654d269
+          git worktree add --detach "$RUNNER_TEMP/site-before" "$base"
+          git worktree add --detach "$RUNNER_TEMP/site-after" "$base"
+          git -C "$RUNNER_TEMP/site-after" apply --check "$GITHUB_WORKSPACE/.github/visual-proof/css-consolidation.patch"
+          git -C "$RUNNER_TEMP/site-after" apply "$GITHUB_WORKSPACE/.github/visual-proof/css-consolidation.patch"
+          (cd "$RUNNER_TEMP/site-before" && python3 scripts/check_site.py)
+          (cd "$RUNNER_TEMP/site-after" && python3 scripts/check_site.py)
+          python3 scripts/capture_visuals.py --root "$RUNNER_TEMP/site-before" --output "$GITHUB_WORKSPACE/visual-proof/before"
+          python3 scripts/capture_visuals.py --root "$RUNNER_TEMP/site-after" --output "$GITHUB_WORKSPACE/visual-proof/after" --compare "$GITHUB_WORKSPACE/visual-proof/before"
+      - name: Save local-only comparison images
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: css-before-after
+          path: visual-proof/
+          retention-days: 3
+          if-no-files-found: warn
+  turkish-hero:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: browser-actions/setup-chrome@48ad923757ca74d66703209fe939badbdf80f2f4 # v2
+        id: chrome
+        with:
+          chrome-version: '159.0.8154.112'
+      - name: Prepare real X display and Turkish UI environment
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends xvfb xauth openbox wmctrl xdotool imagemagick locales
+          sudo locale-gen tr_TR.UTF-8
+          python3 -m pip install --break-system-packages playwright==1.56.0
+      - name: Capture genuine Turkish Chrome with ZeuTab 1.2.2
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+          LANG: tr_TR.UTF-8
+          LC_ALL: tr_TR.UTF-8
+        run: |
+          set -euo pipefail
+          mkdir -p hero-proof
+          curl --fail --silent --show-error --location --max-time 60 --retry 2 --proto '=https' --proto-redir '=https' \
+            --output "$RUNNER_TEMP/zeutab-store.crx" \
+            'https://clients2.google.com/service/update2/crx?response=redirect&prodversion=150.0.0.0&acceptformat=crx3&x=id%3Dledajppmmfoidadoeiemakaahiecabdc%26uc'
+          echo "c46110f01316590c9b23faa6b9e0ac0fb56f651db21eca68a606498f75da2da3  $RUNNER_TEMP/zeutab-store.crx" | sha256sum -c -
+          xvfb-run -a --server-args='-screen 0 1280x800x24' bash -euc '
+            openbox --sm-disable >/tmp/zeutab-openbox.log 2>&1 &
+            wm=$!
+            trap "kill $wm 2>/dev/null || true" EXIT
+            for i in {1..20}; do wmctrl -m >/dev/null 2>&1 && break; sleep 0.2; done
+            wmctrl -m
+            python3 .github/visual-proof/capture-hero.py "$RUNNER_TEMP/zeutab-store.crx" hero-proof
+          '
+      - name: Save evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: genuine-tr-chrome-hero
+          path: hero-proof/
+          retention-days: 3
+          if-no-files-found: warn
