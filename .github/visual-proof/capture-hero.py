@@ -65,6 +65,7 @@ def main(crx, output):
                     "--window-position=0,0",
                     "--window-size=1280,800",
                     "--no-first-run",
+                    "--disable-infobars",  # Official CfT flag; only non-interactive test banners.
                     "--no-default-browser-check",
                     "--disable-sync",
                     "--disable-search-engine-choice-screen",
