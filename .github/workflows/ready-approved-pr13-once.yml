@@ -1,0 +1,25 @@
+name: Mark approved site PR ready once
+on:
+  push:
+    branches:
+      - work/ready-verified-site-pr13-20261225
+permissions:
+  pull-requests: write
+  contents: read
+jobs:
+  ready:
+    if: github.repository == 'ZeuLeg/zeutab-site' && github.ref == 'refs/heads/work/ready-verified-site-pr13-20261225'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Mark only the approved tested PR ready for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ZeuLeg/zeutab-site
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh pr view 13 --json headRefOid --jq .headRefOid)" = 5c2125b0022b7caccf28c8a58f3423ab68cb4dd3
+          test "$(gh pr view 13 --json baseRefOid --jq .baseRefOid)" = 7cddf78819f0ce9986dfff0e5c9045c3d654d269
+          gh pr ready 13
+          test "$(gh pr view 13 --json isDraft --jq .isDraft)" = false
