@@ -73,11 +73,13 @@ def main(crx, output):
             )
             try:
                 def worker():
-                    return eventually(
-                        lambda: next((w for w in context.service_workers
-                                      if w.url.endswith("/src/background.js")), None),
-                        "ZeuTab extension service worker",
-                    )
+                    def ready_worker():
+                        w = next((w for w in context.service_workers
+                                  if w.url.endswith("/src/background.js")), None)
+                        if w and w.evaluate("() => typeof chrome !== 'undefined' && Boolean(chrome.runtime?.id)"):
+                            return w
+                        return None
+                    return eventually(ready_worker, "ZeuTab extension service worker API")
 
                 extension_worker = worker()
                 language = extension_worker.evaluate("() => chrome.i18n.getUILanguage()")
