@@ -40,7 +40,7 @@
   <main id="main" class="wrap policy-main">
     <header class="policy-header">
       <h1>Gizlilik Politikası</h1>
-      <p class="policy-meta"><time datetime="2026-12-23">Son güncelleme: 23 Aralık 2026</time></p>
+      <p class="policy-meta"><time datetime="2026-12-30">Son güncelleme: 30 Aralık 2026</time></p>
     </header>
     <section class="privacy-summary" aria-labelledby="summary-title">
       <h2 id="summary-title">Kısaca</h2>
@@ -84,12 +84,12 @@
 
           <h2 id="consent">Onay ve yerel ayarlar</h2>
           <p>ZeuTab, sekmeleri yönetmeye başlamadan önce onayınızı ister. Etkinleştirene kadar arka plan süreci sekme olaylarının verilerini incelemez, sekmeleri sorgulamaz veya değiştirmez. Ayarlara uzantının araç çubuğundaki simgesinden veya Chrome’un uzantı ayarlarından tekrar ulaşabilirsiniz.</p>
-          <p>ZeuTab, <code>chrome.storage.local</code> alanında yalnızca onay sürümünü ve karşılama ekranının gösterilip gösterilmediğini tutar. İstediğiniz zaman ayarlardan onayınızı geri çekebilirsiniz. Arka plan süreci bu değişikliği aldığında yeni sekme işlemleri başlatmayı bırakır, belleğindeki sekme yönetim bilgilerini temizler ve geçici kurtarma bilgilerinin silinmesini ister. Chrome’a önceden iletilen işlemler yine de tamamlanabilir. Onayı geri çekmek tek başına mevcut sekmeleri kapatmaz.</p>
+          <p>ZeuTab, <code>chrome.storage.local</code> alanında yalnızca onay sürümünü ve karşılama ekranının gösterilip gösterilmediğini tutar. İstediğiniz zaman ayarlardan onayınızı geri çekebilirsiniz. Arka plan süreci bu değişikliği aldığında yeni sekme işlemleri başlatmayı bırakır, belleğindeki sekme yönetim bilgilerini temizler ve geçici kurtarma ve güvenlik sınırı bilgilerinin silinmesini ister. Chrome’a önceden iletilen işlemler yine de tamamlanabilir. Onayı geri çekmek tek başına mevcut sekmeleri kapatmaz.</p>
           <p><code>tabs</code> izni ZeuTab’ın temel işlevi için gereklidir ve uzantı kurulu ve etkin kaldığı sürece geçerli kalır. Tarayıcı düzeyinde erişimi durdurmak için Chrome uzantılar sayfasından uzantıyı devre dışı bırakabilir veya kaldırabilirsiniz.</p>
 
           <h2 id="session-storage">Yerel oturum depolaması</h2>
-          <p>ZeuTab, <code>chrome.storage.session</code> alanını yalnızca arka plan süreci (Manifest V3 service worker) yeniden başladığında gereken geçici kurtarma bilgileri için kullanır.</p>
-          <p>Bu bilgiler, pencere kimliği ve o pencerenin son bilinen aktif sekme kimliğinden oluşur. ZeuTab pencere kapandığında ilgili kurtarma bilgisinin silinmesini ister. ZeuTab ziyaret edilen URL'leri, sayfa içeriğini veya tarama geçmişini uzantı depolamasında kalıcı olarak saklamaz.</p>
+          <p>ZeuTab, <code>chrome.storage.session</code> alanını yalnızca cihazınızda ve arka plan süreci (Manifest V3 service worker) yeniden başladığında gereken geçici bilgiler için kullanır.</p>
+          <p>Bu oturum verileri pencere başına iki kayıttan oluşur: kurtarma ipucu olarak pencere kimliği ve o pencerenin son bilinen aktif sekme kimliği ile başka Yeni Sekme eklentilerinin üç ardışık yönlendirmesinden sonra otomatik Yeni Sekme oluşturmayı durdurmak için kullanılan geçici sayısal sayaç, ilgili sekme kimliği ve durum bayrakları. ZeuTab, bir pencere kapandığında ilgili oturum kayıtlarının silinmesini ister. ZeuTab ziyaret edilen URL’leri, sayfa içeriğini veya tarama geçmişini uzantı depolamasında kalıcı olarak saklamaz ve bu oturum verilerini cihaz dışına göndermez.</p>
           <p>Oturum depolaması Chrome tarafından bellekte yönetilir; uzantı devre dışı bırakıldığında, yeniden yüklendiğinde veya güncellendiğinde ve tarayıcı yeniden başlatıldığında temizlenir.</p>
 
           <h2 id="sharing">Veri aktarımı ve paylaşımı</h2>

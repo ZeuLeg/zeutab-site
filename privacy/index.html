@@ -40,7 +40,7 @@
   <main id="main" class="wrap policy-main">
     <header class="policy-header">
       <h1>Privacy Policy</h1>
-      <p class="policy-meta"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
+      <p class="policy-meta"><time datetime="2026-12-30">Last updated: December 30, 2026</time></p>
     </header>
     <section class="privacy-summary" aria-labelledby="summary-title">
       <h2 id="summary-title">At a glance</h2>
@@ -84,12 +84,12 @@
 
           <h2 id="consent">Consent and local settings</h2>
           <p>ZeuTab asks for your consent before it starts managing tabs. Until you enable it, its background process does not inspect tab event data or query or modify tabs. You can reopen settings from the extension’s toolbar button or Chrome’s extension settings.</p>
-          <p>ZeuTab stores only your consent version and whether the welcome screen was shown in <code>chrome.storage.local</code>. You can withdraw consent at any time in settings. When its background process receives that change, ZeuTab stops starting new tab operations, clears its in-memory tab management state and requests deletion of the temporary recovery information. Operations already submitted to Chrome may still finish. Withdrawing consent does not itself close existing tabs.</p>
+          <p>ZeuTab stores only your consent version and whether the welcome screen was shown in <code>chrome.storage.local</code>. You can withdraw consent at any time in settings. When its background process receives that change, ZeuTab stops starting new tab operations, clears its in-memory tab management state and requests deletion of the temporary recovery and safety-limit information. Operations already submitted to Chrome may still finish. Withdrawing consent does not itself close existing tabs.</p>
           <p>The <code>tabs</code> permission is required for ZeuTab’s core functionality and remains granted while the extension is installed and enabled. You can disable or remove the extension using Chrome’s extensions page to stop browser-level access.</p>
 
           <h2 id="session-storage">Local session storage</h2>
-          <p>ZeuTab uses <code>chrome.storage.session</code> only for temporary recovery information needed when its Manifest V3 service worker restarts.</p>
-          <p>This recovery information contains a numeric browser window ID and its last known active tab ID. ZeuTab requests removal of the corresponding hint when a window closes. ZeuTab does not persist visited URLs, page content, or browsing history in extension storage.</p>
+          <p>ZeuTab uses <code>chrome.storage.session</code> only on your device for temporary state needed when its Manifest V3 service worker restarts.</p>
+          <p>This session data contains two per-window records: a numeric browser window ID and its last known active tab ID as a recovery hint, and temporary numeric counters, owned tab IDs, and status flags used to stop repeated automated New Tab creation after three consecutive redirects by competing New Tab extensions. ZeuTab requests removal of a window’s session records when that window closes. ZeuTab does not persist visited URLs, page content, or browsing history in extension storage, and does not send this session data off your device.</p>
           <p>Chrome manages session storage in memory. It is cleared when the extension is disabled, reloaded, or updated, and when the browser restarts.</p>
 
           <h2 id="sharing">Data transmission and sharing</h2>

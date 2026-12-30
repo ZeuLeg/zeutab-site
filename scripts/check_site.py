@@ -154,6 +154,26 @@ def check_site():
                 "tr": "uzantıdan bağımsız olarak Cloudflare Web Analytics",
             }
             assert disclosure[lang] in text, route
+            privacy_invariants = {
+                "en": (
+                    "chrome.storage.local",
+                    "chrome.storage.session",
+                    "does not transmit browser tab data",
+                    "last known active tab ID",
+                    "three consecutive redirects",
+                    "does not persist visited URLs",
+                ),
+                "tr": (
+                    "chrome.storage.local",
+                    "chrome.storage.session",
+                    "herhangi bir harici sunucuya aktarmaz",
+                    "son bilinen aktif sekme kimliği",
+                    "üç ardışık yönlendirmesinden",
+                    "ziyaret edilen URL’leri",
+                ),
+            }
+            for phrase in privacy_invariants[lang]:
+                assert phrase in text, (route, f"Missing privacy invariant: {phrase}")
         elif route in {"/", "/tr/"}:
             hero = f"/assets/store-screenshot-{lang}.png"
             matches = [a for a in page.find("img") if a.get("src") == hero]
