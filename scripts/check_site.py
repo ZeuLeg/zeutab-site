@@ -160,7 +160,8 @@ def check_site():
                     "chrome.storage.session",
                     "does not transmit browser tab data",
                     "last known active tab ID",
-                    "three consecutive redirects",
+                    "three consecutive automated creation attempts",
+                    "without foreground interaction",
                     "does not persist visited URLs",
                 ),
                 "tr": (
@@ -168,7 +169,8 @@ def check_site():
                     "chrome.storage.session",
                     "herhangi bir harici sunucuya aktarmaz",
                     "son bilinen aktif sekme kimliği",
-                    "üç ardışık yönlendirmesinden",
+                    "üç ardışık otomatik Yeni Sekme oluşturma girişiminden",
+                    "ön planda kullanıcı etkileşimi olmadan",
                     "ziyaret edilen URL’leri",
                 ),
             }

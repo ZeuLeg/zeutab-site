@@ -89,7 +89,7 @@
 
           <h2 id="session-storage">Local session storage</h2>
           <p>ZeuTab uses <code>chrome.storage.session</code> only on your device for temporary state needed when its Manifest V3 service worker restarts.</p>
-          <p>This session data contains two per-window records: a numeric browser window ID and its last known active tab ID as a recovery hint, and temporary numeric counters, owned tab IDs, and status flags used to stop repeated automated New Tab creation after three consecutive redirects by competing New Tab extensions. ZeuTab requests removal of a window’s session records when that window closes. ZeuTab does not persist visited URLs, page content, or browsing history in extension storage, and does not send this session data off your device.</p>
+          <p>This session data contains two per-window records: a numeric browser window ID and its last known active tab ID as a recovery hint, and temporary numeric counters, owned tab IDs, and status flags used to stop repeated automated New Tab creation after three consecutive automated creation attempts without foreground interaction (for example, when a competing extension redirects or overrides ZeuTab’s background New Tabs). ZeuTab requests removal of a window’s session records when that window closes. ZeuTab does not persist visited URLs, page content, or browsing history in extension storage, and does not send this session data off your device.</p>
           <p>Chrome manages session storage in memory. It is cleared when the extension is disabled, reloaded, or updated, and when the browser restarts.</p>
 
           <h2 id="sharing">Data transmission and sharing</h2>
