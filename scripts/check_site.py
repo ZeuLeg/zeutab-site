@@ -3,6 +3,7 @@ from hashlib import sha256
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
+from urllib.robotparser import RobotFileParser
 import re
 import xml.etree.ElementTree as ET
 import struct
@@ -41,6 +42,18 @@ class Page(HTMLParser):
 def path_for(route):
     p = ROOT / route.lstrip("/")
     return p / "index.html" if route.endswith("/") else p
+
+
+def check_robots():
+    robots = RobotFileParser()
+    robots.parse((ROOT / "robots.txt").read_text(encoding="utf-8").splitlines())
+    for agent in ("*", "Googlebot"):
+        for route in ROUTES:
+            assert robots.can_fetch(agent, ORIGIN + route), (agent, route, "Public route blocked")
+        for path in ("/cdn-cgi/l/email-protection", "/cdn-cgi/trace"):
+            assert not robots.can_fetch(agent, ORIGIN + path), (agent, path, "Cloudflare internal path exposed to crawling")
+    assert ORIGIN + "/sitemap.xml" in (robots.site_maps() or []), "Missing sitemap in robots.txt"
+    print("PASS robots.txt: public routes crawlable, Cloudflare internals disallowed, sitemap declared")
 
 
 def check_site():
@@ -210,4 +223,5 @@ def check_site():
 
 
 if __name__ == "__main__":
+    check_robots()
     check_site()
